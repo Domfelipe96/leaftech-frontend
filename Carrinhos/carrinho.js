@@ -1,7 +1,7 @@
 async function createSale(clienteId, produtosComQuantidade, endereco) {
     try {
         console.log(produtosComQuantidade);
-        const response = await fetch('https://leaftech-backend.onrender.com/api/vendas', {
+        const response = await fetch(`${API_BASE_URL}/vendas`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
