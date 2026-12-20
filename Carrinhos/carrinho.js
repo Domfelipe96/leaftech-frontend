@@ -57,11 +57,11 @@ function showCartItems() {
 
     // Mapeamento das imagens para os produtos
     const caminhoImagem = {
-        "Banana": "/Imagens/banana.png",
-        "Maçã": "/Imagens/maça.png",
-        "Manjericão": "/Imagens/manjericao.png",
-        "Hortelã": "/Imagens/hortela.png",
-        "Batata": "/Imagens/batata.png"
+        "Banana": "../Imagens/banana.png",
+        "Maçã": "../Imagens/maça.png",
+        "Manjericão": "../Imagens/manjericao.png",
+        "Hortelã": "../Imagens/hortela.png",
+        "Batata": "../Imagens/batata.png"
     };
 
     // Exibe os itens do carrinho com a quantidade

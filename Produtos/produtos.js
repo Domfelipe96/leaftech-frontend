@@ -22,11 +22,11 @@ function exibirProdutos(produtos) {
 
         // Definir caminho da imagem diretamente no código
         const caminhoImagem = {
-            "Banana": "/Imagens/banana.png",
-            "Maçã": "/Imagens/maça.png",
-            "Manjericão": "/Imagens/manjericao.png",
-            "Hortelã": "/Imagens/hortela.png",
-            "Batata": "/Imagens/batata.png"
+            "Banana": "../Imagens/banana.png",
+            "Maçã": "../Imagens/maça.png",
+            "Manjericão": "../Imagens/manjericao.png",
+            "Hortelã": "../Imagens/hortela.png",
+            "Batata": "../Imagens/batata.png"
         };
 
         // Usando o nome do produto para buscar o caminho da imagem
