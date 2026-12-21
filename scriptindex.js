@@ -27,8 +27,15 @@ document.getElementById('loginForm').addEventListener('submit', async function (
             localStorage.setItem('idCliente', clienteEncontrado._id);
             localStorage.setItem('nomeCliente', clienteEncontrado.nome);
             localStorage.setItem('clienteEndereco', clienteEncontrado.endereco?.rua || '');
+            localStorage.setItem('perfilCliente', clienteEncontrado.perfil || 'cliente');
+            if (clienteEncontrado.token) localStorage.setItem('tokenSessao', clienteEncontrado.token);
 
-            mostrarDashboard();
+            if (clienteEncontrado.perfil === 'gestor') {
+                mostrarDashboard();
+            } else {
+                // Cliente comum: direto para a loja, sem gráficos/controles.
+                window.location.href = './Produtos/produtos.html';
+            }
         } else {
             // Falha no login
             mostrarMensagem('Usuário ou senha incorretos!', 'red');
@@ -73,9 +80,25 @@ document.addEventListener('DOMContentLoaded', function () {
 // Verifica se o usuário está logado ao carregar a página
 document.addEventListener('DOMContentLoaded', function () {
     const isLoggedIn = localStorage.getItem('isLoggedIn');
+    const perfil = localStorage.getItem('perfilCliente');
+    const token = localStorage.getItem('tokenSessao');
 
-    if (isLoggedIn === 'true') {
+    if (isLoggedIn === 'true' && (!perfil || !token)) {
+        // Sessão antiga (de antes do acesso de gestor): pede novo login
+        // com aviso claro, em vez de tratar o dono como cliente comum.
+        ['isLoggedIn', 'idCliente', 'nomeCliente', 'clienteEndereco', 'perfilCliente', 'tokenSessao']
+            .forEach(chave => localStorage.removeItem(chave));
+        document.querySelector('header').style.display = 'none';
+        document.querySelector('.hero').style.display = 'none';
+        document.querySelector('.dashboard').style.display = 'none';
+        const aviso = document.createElement('p');
+        aviso.textContent = 'Atualizamos o acesso da loja. Faça login novamente para continuar.';
+        aviso.style.cssText = 'color:#0077b6;font-weight:bold;text-align:center;margin:12px;';
+        document.querySelector('.login-container').prepend(aviso);
+    } else if (isLoggedIn === 'true' && perfil === 'gestor') {
         mostrarDashboard();
+    } else if (isLoggedIn === 'true') {
+        window.location.href = './Produtos/produtos.html';
     } else {
         // Se não estiver logado, oculta o dashboard
         document.querySelector('header').style.display = 'none';
@@ -88,8 +111,10 @@ document.addEventListener('DOMContentLoaded', function () {
 document.getElementById('inicioBtn').addEventListener('click', function () {
     const isLoggedIn = localStorage.getItem('isLoggedIn');
 
-    if (isLoggedIn === 'true') {
+    if (isLoggedIn === 'true' && localStorage.getItem('perfilCliente') === 'gestor') {
         mostrarDashboard();
+    } else if (isLoggedIn === 'true') {
+        window.location.href = './Produtos/produtos.html';
     }
 });
 
@@ -100,6 +125,8 @@ document.getElementById('logoutBtn').addEventListener('click', function () {
     localStorage.removeItem('idCliente');
     localStorage.removeItem('nomeCliente');
     localStorage.removeItem('clienteEndereco');
+    localStorage.removeItem('perfilCliente');
+    localStorage.removeItem('tokenSessao');
 
     // Oculta o dashboard e exibe o formulário de login
     document.querySelector('header').style.display = 'none';
