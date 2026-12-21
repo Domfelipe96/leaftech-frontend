@@ -1,0 +1,117 @@
+/* Responsividade Leaf Tech: celular e desktop.
+   Carregado por último em todas as páginas para ajustar a disposição
+   sem mudar cores nem conteúdo. */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+}
+
+input, select, textarea, button {
+    max-width: 100%;
+    font-size: 16px; /* evita zoom automático ao focar no celular */
+}
+
+/* Cabeçalho e navegação quebram em telas estreitas */
+.header, header {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+nav ul {
+    flex-wrap: wrap;
+    row-gap: 6px;
+}
+
+/* Gráficos fluidos em vez de 500px fixos */
+.charts-container {
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.chart {
+    width: min(500px, 100%);
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+/* Containers principais ocupam a largura útil sem estourar */
+.login-container,
+.dashboard,
+main,
+section,
+form {
+    max-width: 100%;
+}
+
+.login-container {
+    width: calc(100% - 32px);
+}
+
+.dashboard {
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Tabelas rolam na horizontal no celular */
+table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+        margin: 12px;
+        padding: 16px;
+    }
+
+    .login-container {
+        margin: 24px auto;
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    nav ul li {
+        margin-left: 0;
+        margin-right: 12px;
+    }
+
+    .header-buttons {
+        margin-left: 0;
+        flex-wrap: wrap;
+    }
+
+    button, .logout-button {
+        min-height: 44px; /* alvo de toque confortável */
+    }
+}
+
+@media (min-width: 1024px) {
+    .dashboard,
+    .login-container {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dashboard {
+        max-width: 1200px;
+        width: calc(100% - 40px);
+    }
+}
