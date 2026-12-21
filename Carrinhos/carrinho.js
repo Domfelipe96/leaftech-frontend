@@ -76,7 +76,11 @@ function showCartItems() {
             "Cebola": "../Imagens/cebola.png",
             "Pimentão": "../Imagens/pimentao.png",
             "Couve": "../Imagens/couve.png",
-            "Salsinha": "../Imagens/salsinha.png"
+            "Salsinha": "../Imagens/salsinha.png",
+            "Alecrim": "../Imagens/alecrim.png",
+            "Coentro": "../Imagens/coentro.png",
+            "Cebolinha": "../Imagens/cebolinha.png",
+            "Louro": "../Imagens/louro.png"
         };
 
     // Exibe os itens do carrinho com a quantidade

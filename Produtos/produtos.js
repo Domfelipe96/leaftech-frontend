@@ -1,3 +1,21 @@
+let todosProdutos = [];
+let categoriaSelecionada = 'Todos';
+
+// Filtro por categoria (botões em formato de pílula)
+function configurarFiltroCategorias() {
+    document.querySelectorAll('.filtro-categoria').forEach(botao => {
+        botao.addEventListener('click', () => {
+            categoriaSelecionada = botao.dataset.categoria;
+            document.querySelectorAll('.filtro-categoria').forEach(b =>
+                b.classList.toggle('ativo', b === botao));
+            const filtrados = categoriaSelecionada === 'Todos'
+                ? todosProdutos
+                : todosProdutos.filter(p => p.categoria === categoriaSelecionada);
+            exibirProdutos(filtrados);
+        });
+    });
+}
+
 // Função para exibir os produtos na página
 function exibirProdutos(produtos) {
     const produtosLista = document.getElementById('produtos-lista');
@@ -37,7 +55,11 @@ function exibirProdutos(produtos) {
             "Cebola": "../Imagens/cebola.png",
             "Pimentão": "../Imagens/pimentao.png",
             "Couve": "../Imagens/couve.png",
-            "Salsinha": "../Imagens/salsinha.png"
+            "Salsinha": "../Imagens/salsinha.png",
+            "Alecrim": "../Imagens/alecrim.png",
+            "Coentro": "../Imagens/coentro.png",
+            "Cebolinha": "../Imagens/cebolinha.png",
+            "Louro": "../Imagens/louro.png"
         };
 
         // Usando o nome do produto para buscar o caminho da imagem
@@ -49,6 +71,7 @@ function exibirProdutos(produtos) {
             </div>
             <div class="product-details">
                 <h2 class="product-name">${produto.nome}</h2>
+                ${produto.categoria ? `<span class="categoria-badge">${produto.categoria}</span>` : ''}
                 <p class="product-description">${produto.descricao || 'Descrição não disponível.'}</p>
                 <p>R$ ${produto.preco?.toFixed(2) || '0.00'}</p>
                 <div class="quantity-selector">
@@ -122,8 +145,9 @@ async function obterProdutos() {
         const response = await fetch(`${API_BASE_URL}/produtos`, { method: 'GET' });
         if (!response.ok) throw new Error(`Erro: ${response.status}`);
 
-        const produtos = await response.json();
-        exibirProdutos(produtos); // Exibe os produtos na página
+        todosProdutos = await response.json();
+        configurarFiltroCategorias();
+        exibirProdutos(todosProdutos); // Exibe os produtos na página
     } catch (error) {
         console.error('Erro ao obter produtos:', error);
         const produtosLista = document.getElementById('produtos-lista');

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leaf Tech - Fazenda Urbana</title>
-    <link rel="stylesheet" href="styleprodutos.css?v=4">
+    <link rel="stylesheet" href="styleprodutos.css?v=5">
     <link rel="stylesheet" href="../responsivo.css?v=8">
 </head>
 <body>
@@ -22,6 +22,12 @@
 
     <section class="produtos-list">
         <h1>Veja nossos produtos disponíveis:</h1>
+        <div class="filtros-categorias">
+            <button type="button" class="filtro-categoria ativo" data-categoria="Todos">Todos</button>
+            <button type="button" class="filtro-categoria" data-categoria="Frutas">Frutas</button>
+            <button type="button" class="filtro-categoria" data-categoria="Verduras e Legumes">Verduras e Legumes</button>
+            <button type="button" class="filtro-categoria" data-categoria="Temperos Frescos">Temperos Frescos</button>
+        </div>
         <div id="produtos-lista" class="produtos-lista">
             <!-- Produtos serão inseridos aqui dinamicamente -->
         </div>
@@ -32,6 +38,6 @@
     </footer>
 
     <script src="../config.js?v=2"></script>
-    <script src="produtos.js?v=3"></script>
+    <script src="produtos.js?v=4"></script>
 </body>
 </html>
