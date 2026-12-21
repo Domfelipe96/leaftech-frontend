@@ -143,7 +143,7 @@ function finalizeOrder() {
     localStorage.removeItem('carrinho');
 
     alert('Pedido finalizado com sucesso!');
-    window.location.href = '/Delivery/delivery.html'; // Redireciona para a página delivery.html
+    window.location.href = '../Delivery/delivery.html'; // Redireciona para a página delivery.html
 }
 
 document.addEventListener('DOMContentLoaded', () => {
