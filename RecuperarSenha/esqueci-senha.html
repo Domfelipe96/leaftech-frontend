@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recuperação de Senha</title>
     <link rel="stylesheet" href="../RecuperarSenha/esqueci-senha.css?v=3">
-    <link rel="stylesheet" href="../responsivo.css?v=4">
+    <link rel="stylesheet" href="../responsivo.css?v=8">
 </head>
 <body>
     <!-- Cabeçalho Padronizado -->
@@ -29,9 +29,16 @@
             <button type="submit">Enviar</button>
         </form>
         <div id="recuperarMessage"></div>
+        <form id="redefinirSenhaForm" style="display:none">
+            <label for="novaSenha">Nova senha (mínimo 6 caracteres):</label>
+            <input type="password" id="novaSenha" required minlength="6">
+            <label for="confirmarSenha">Confirme a nova senha:</label>
+            <input type="password" id="confirmarSenha" required minlength="6">
+            <button type="submit">Redefinir senha</button>
+        </form>
     </div>
 
     <script src="../config.js?v=2"></script>
-    <script src="../RecuperarSenha/esqueci-senha.js?v=3"></script>
+    <script src="../RecuperarSenha/esqueci-senha.js?v=4"></script>
 </body>
 </html>

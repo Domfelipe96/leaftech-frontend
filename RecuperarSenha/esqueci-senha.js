@@ -7,8 +7,11 @@ async function pedirRecuperacao(email) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
     });
-    if (!response.ok) throw new Error(`Erro ao pedir recuperação: ${response.status}`);
-    return await response.json();
+    const resultado = await response.json();
+    if (!response.ok && response.status !== 404) {
+        throw new Error(`Erro ao pedir recuperação: ${response.status}`);
+    }
+    return resultado;
 }
 
 // Função para verificar o formato do e-mail
@@ -38,7 +41,14 @@ async function verificarEmail(event) {
 
     try {
         const resultado = await pedirRecuperacao(email);
-        exibirMensagem(resultado.message, 'green');
+        if (resultado.cadastrado === false) {
+            const el = document.getElementById('recuperarMessage');
+            el.style.color = 'red';
+            el.innerHTML = 'Não encontramos cadastro com esse e-mail. ' +
+                '<a href="../Cadastrar/cadastrar.html">Criar conta</a>';
+        } else {
+            exibirMensagem(resultado.message, 'green');
+        }
     } catch (error) {
         exibirMensagem('Erro ao verificar e-mail. Tente novamente mais tarde.', 'red');
     }
@@ -48,3 +58,42 @@ async function verificarEmail(event) {
 document
     .getElementById('recuperarSenhaForm')
     .addEventListener('submit', verificarEmail);
+
+// Se a página foi aberta pelo link do e-mail (?token=...&email=...),
+// mostra o formulário de nova senha.
+const parametros = new URLSearchParams(window.location.search);
+const tokenRecuperacao = parametros.get('token');
+const emailRecuperacao = parametros.get('email');
+if (tokenRecuperacao && emailRecuperacao) {
+    document.getElementById('recuperarSenhaForm').style.display = 'none';
+    document.getElementById('redefinirSenhaForm').style.display = 'block';
+    exibirMensagem('Crie sua nova senha abaixo.', 'green');
+}
+
+document.getElementById('redefinirSenhaForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const novaSenha = document.getElementById('novaSenha').value;
+    const confirmarSenha = document.getElementById('confirmarSenha').value;
+    if (novaSenha !== confirmarSenha) {
+        exibirMensagem('As senhas não conferem.', 'red');
+        return;
+    }
+    try {
+        const response = await fetch(`${API_BASE_URL}/redefinir-senha`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: emailRecuperacao, token: tokenRecuperacao, novaSenha }),
+        });
+        const resultado = await response.json();
+        if (response.ok) {
+            const el = document.getElementById('recuperarMessage');
+            el.style.color = 'green';
+            el.innerHTML = resultado.message + ' <a href="../index.html">Ir para o login</a>';
+            document.getElementById('redefinirSenhaForm').style.display = 'none';
+        } else {
+            exibirMensagem(resultado.message || 'Erro ao redefinir a senha.', 'red');
+        }
+    } catch (error) {
+        exibirMensagem('Erro ao redefinir a senha. Tente novamente mais tarde.', 'red');
+    }
+});

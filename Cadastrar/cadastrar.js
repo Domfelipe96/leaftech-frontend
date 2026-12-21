@@ -1,6 +1,10 @@
 // Função para cadastrar um cliente
 async function cadastrarCliente(event) {
     event.preventDefault(); // Previne o comportamento padrão do formulário
+    if (emailJaCadastrado) {
+        alert('Este e-mail já possui cadastro. Faça login ou recupere sua senha.');
+        return;
+    }
 
     // Obtendo os dados do formulário
     const nome = document.getElementById('nome').value;
@@ -58,3 +62,38 @@ async function cadastrarCliente(event) {
 
 // Adicionando o ouvinte de evento para o formulário
 document.getElementById('cadastroForm').addEventListener('submit', cadastrarCliente);
+
+// Verificação: avisa na hora se o e-mail já possui cadastro
+var emailJaCadastrado = false;
+const campoEmail = document.getElementById('email');
+const avisoEmail = document.createElement('div');
+avisoEmail.id = 'aviso-email';
+avisoEmail.style.cssText = 'margin:8px 0;font-size:14px;text-align:left;';
+campoEmail.closest('.form-row').after(avisoEmail);
+
+campoEmail.addEventListener('blur', async () => {
+    const email = campoEmail.value.trim();
+    emailJaCadastrado = false;
+    avisoEmail.innerHTML = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+    try {
+        const response = await fetch(`${API_BASE_URL}/clientes/verificar`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email }),
+        });
+        const resultado = await response.json();
+        if (resultado.cadastrado) {
+            emailJaCadastrado = true;
+            avisoEmail.innerHTML = 'Este e-mail já possui cadastro. ' +
+                '<a href="../index.html">Fazer login</a> ou ' +
+                '<a href="../RecuperarSenha/esqueci-senha.html">recuperar a senha</a>.';
+            avisoEmail.style.color = '#b3261e';
+        } else {
+            avisoEmail.textContent = 'E-mail disponível para cadastro.';
+            avisoEmail.style.color = '#1a7f37';
+        }
+    } catch (error) {
+        console.error('Erro ao verificar e-mail:', error);
+    }
+});
