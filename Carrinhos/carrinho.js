@@ -61,12 +61,23 @@ function showCartItems() {
 
     // Mapeamento das imagens para os produtos
     const caminhoImagem = {
-        "Banana": "../Imagens/banana.png",
-        "Maçã": "../Imagens/maça.png",
-        "Manjericão": "../Imagens/manjericao.png",
-        "Hortelã": "../Imagens/hortela.png",
-        "Batata": "../Imagens/batata.png"
-    };
+            "Banana": "../Imagens/banana.png",
+            "Maçã": "../Imagens/maça.png",
+            "Manjericão": "../Imagens/manjericao.png",
+            "Hortelã": "../Imagens/hortela.png",
+            "Batata": "../Imagens/batata.png",
+            "Tomate": "../Imagens/tomate.png",
+            "Alface": "../Imagens/alface.png",
+            "Cenoura": "../Imagens/cenoura.png",
+            "Laranja": "../Imagens/laranja.png",
+            "Limão": "../Imagens/limao.png",
+            "Abacaxi": "../Imagens/abacaxi.png",
+            "Morango": "../Imagens/morango.png",
+            "Cebola": "../Imagens/cebola.png",
+            "Pimentão": "../Imagens/pimentao.png",
+            "Couve": "../Imagens/couve.png",
+            "Salsinha": "../Imagens/salsinha.png"
+        };
 
     // Exibe os itens do carrinho com a quantidade
     carrinho.forEach((item, index) => {
@@ -74,7 +85,7 @@ function showCartItems() {
         const quantidade = item.quantidade || 1; // Usa 1 se a quantidade não estiver definida
 
         // Obtém a imagem do produto com base no nome
-        const imagemProduto = caminhoImagem[item.nome] || '/Imagens/default.png'; // Imagem padrão se não encontrar
+        const imagemProduto = caminhoImagem[item.nome] || '../Imagens/logo.jpg'; // Imagem padrão se não encontrar
 
         // Exibe a quantidade e o valor total por item
         const itemDiv = document.createElement('div');

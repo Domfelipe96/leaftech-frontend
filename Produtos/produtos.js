@@ -26,11 +26,22 @@ function exibirProdutos(produtos) {
             "Maçã": "../Imagens/maça.png",
             "Manjericão": "../Imagens/manjericao.png",
             "Hortelã": "../Imagens/hortela.png",
-            "Batata": "../Imagens/batata.png"
+            "Batata": "../Imagens/batata.png",
+            "Tomate": "../Imagens/tomate.png",
+            "Alface": "../Imagens/alface.png",
+            "Cenoura": "../Imagens/cenoura.png",
+            "Laranja": "../Imagens/laranja.png",
+            "Limão": "../Imagens/limao.png",
+            "Abacaxi": "../Imagens/abacaxi.png",
+            "Morango": "../Imagens/morango.png",
+            "Cebola": "../Imagens/cebola.png",
+            "Pimentão": "../Imagens/pimentao.png",
+            "Couve": "../Imagens/couve.png",
+            "Salsinha": "../Imagens/salsinha.png"
         };
 
         // Usando o nome do produto para buscar o caminho da imagem
-        const imagemProduto = caminhoImagem[produto.nome] || '/Imagens/default.png';  // imagem padrão se o nome não corresponder
+        const imagemProduto = caminhoImagem[produto.nome] || '../Imagens/logo.jpg';  // imagem padrão se o nome não corresponder
 
         produtoItem.innerHTML = `
             <div class="product-image">
