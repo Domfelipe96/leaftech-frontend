@@ -141,19 +141,30 @@ function adicionarAoCarrinho(produto) {
 
 // Função para obter produtos da API
 async function obterProdutos() {
-    try {
-        const response = await fetch(`${API_BASE_URL}/produtos`, { method: 'GET' });
-        if (!response.ok) throw new Error(`Erro: ${response.status}`);
+    const produtosLista = document.getElementById('produtos-lista');
+    // O servidor gratuito "dorme" sem uso e demora a acordar: tenta de novo
+    // algumas vezes antes de mostrar erro.
+    for (let tentativa = 1; tentativa <= 5; tentativa++) {
+        try {
+            if (produtosLista) {
+                produtosLista.innerHTML = tentativa === 1
+                    ? '<p>Carregando produtos...</p>'
+                    : '<p>Acordando o servidor, só um instante...</p>';
+            }
+            const response = await fetch(`${API_BASE_URL}/produtos`, { method: 'GET' });
+            if (!response.ok) throw new Error(`Erro: ${response.status}`);
 
-        todosProdutos = await response.json();
-        configurarFiltroCategorias();
-        exibirProdutos(todosProdutos); // Exibe os produtos na página
-    } catch (error) {
-        console.error('Erro ao obter produtos:', error);
-        const produtosLista = document.getElementById('produtos-lista');
-        if (produtosLista) {
-            produtosLista.innerHTML = '<p>Erro ao carregar os produtos. Tente novamente mais tarde.</p>';
+            todosProdutos = await response.json();
+            configurarFiltroCategorias();
+            exibirProdutos(todosProdutos); // Exibe os produtos na página
+            return;
+        } catch (error) {
+            console.error(`Tentativa ${tentativa} falhou:`, error);
+            if (tentativa < 5) await new Promise(r => setTimeout(r, 5000));
         }
+    }
+    if (produtosLista) {
+        produtosLista.innerHTML = '<p>Erro ao carregar os produtos. Verifique sua conexão e recarregue a página.</p>';
     }
 }
 
