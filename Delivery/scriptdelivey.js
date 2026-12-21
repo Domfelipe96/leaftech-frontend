@@ -61,7 +61,7 @@ function confirmDelivery() {
 
 // Lógica para o botão de logout
 function handleLogout() {
-    window.location.href = "/index.html"; // Redireciona para a página de login
+    window.location.href = "../index.html"; // Redireciona para a página de login
 }
 
 // Inicia o rastreamento quando a página é carregada

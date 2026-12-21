@@ -118,11 +118,11 @@ document.getElementById('logoutBtn').addEventListener('click', function () {
 // Redirecionamento para o cadastro
 document.querySelector('.login-options a[href="./Cadastrar/cadastrar.html"]').addEventListener('click', function (event) {
     event.preventDefault();
-    window.location.href = '../Cadastrar/cadastrar.html'; // Redireciona para a página de cadastro
+    window.location.href = './Cadastrar/cadastrar.html'; // Redireciona para a página de cadastro
 });
 
 // Redirecionamento para a recuperação de senha
 document.querySelector('.login-options a[href="./RecuperarSenha/esqueci-senha.html"]').addEventListener('click', function (event) {
     event.preventDefault();
-    window.location.href = '../RecuperarSenha/esqueci-senha.html'; // Redireciona para a página de recuperação de senha
+    window.location.href = './RecuperarSenha/esqueci-senha.html'; // Redireciona para a página de recuperação de senha
 });
