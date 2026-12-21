@@ -104,7 +104,7 @@ function exibirProdutos(produtos) {
                     <input type="number" class="quantity-input" value="1" min="1" max="${produto.estoque ?? 1}" data-id="${produto._id}" />
                     <button class="btn increase-quantity" data-id="${produto._id}" data-action="increase">+</button>
                 </div>
-                <button class="btn add-to-cart" data-id="${produto._id}" data-nome="${produto.nome}" data-preco="${produto.preco}" ${(produto.estoque ?? 0) > 0 ? '' : 'disabled'}>${(produto.estoque ?? 0) > 0 ? 'Adicionar ao Carrinho' : 'Esgotado'}</button>
+                <button class="btn add-to-cart" data-id="${produto._id}" data-nome="${produto.nome}" data-preco="${produto.preco}" data-estoque="${produto.estoque ?? 0}" ${(produto.estoque ?? 0) > 0 ? '' : 'disabled'}>${(produto.estoque ?? 0) > 0 ? 'Adicionar ao Carrinho' : 'Esgotado'}</button>
             </div>
         `;
 
@@ -125,7 +125,7 @@ function configurarBotoesCarrinho() {
             const produtoPreco = button.getAttribute('data-preco');
             const quantidade = document.querySelector(`.quantity-input[data-id="${produtoId}"]`).value;
 
-            adicionarAoCarrinho({ id: produtoId, nome: produtoNome, preco: produtoPreco, quantidade: parseInt(quantidade) });
+            adicionarAoCarrinho({ id: produtoId, nome: produtoNome, preco: produtoPreco, quantidade: parseInt(quantidade), estoque: parseInt(button.getAttribute('data-estoque')) || null });
         });
     });
 }
@@ -153,13 +153,25 @@ function configurarBotoesQuantidade() {
 // Função para adicionar um produto ao carrinho
 function adicionarAoCarrinho(produto) {
     const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
-    carrinho.push({
-        id: produto.id,
-        nome: produto.nome,
-        preco: produto.preco,
-        quantidade: produto.quantidade,
-        data: new Date().toISOString()
-    });
+    // Mesmo produto não duplica: soma a quantidade no item que já existe.
+    const existente = carrinho.find(item => item.id === produto.id);
+    if (existente) {
+        const novaQuantidade = (existente.quantidade || 1) + produto.quantidade;
+        existente.quantidade = produto.estoque
+            ? Math.min(novaQuantidade, produto.estoque)
+            : novaQuantidade;
+        existente.preco = produto.preco;
+        if (produto.estoque) existente.estoque = produto.estoque;
+    } else {
+        carrinho.push({
+            id: produto.id,
+            nome: produto.nome,
+            preco: produto.preco,
+            quantidade: produto.quantidade,
+            estoque: produto.estoque,
+            data: new Date().toISOString()
+        });
+    }
     localStorage.setItem('carrinho', JSON.stringify(carrinho));
 
     alert("Produto foi adicionado ao carrinho!");

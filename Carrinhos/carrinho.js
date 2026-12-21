@@ -43,10 +43,30 @@ function updateItemQuantity(index, quantityChange) {
     showCartItems();
 }
 
+// Junta itens repetidos do mesmo produto somando as quantidades
+// (carrinhos antigos podiam ter o mesmo produto em várias linhas).
+function agruparCarrinho() {
+    const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+    const agrupado = [];
+    for (const item of carrinho) {
+        const existente = agrupado.find(i => i.id === item.id);
+        if (existente) {
+            existente.quantidade = (existente.quantidade || 1) + (item.quantidade || 1);
+            if (existente.estoque) {
+                existente.quantidade = Math.min(existente.quantidade, existente.estoque);
+            }
+        } else {
+            agrupado.push({ ...item });
+        }
+    }
+    localStorage.setItem('carrinho', JSON.stringify(agrupado));
+    return agrupado;
+}
+
 function showCartItems() {
     const cartItemsDiv = document.getElementById('cart-items');
     const cartTotalDiv = document.getElementById('cart-total');
-    const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+    const carrinho = agruparCarrinho();
 
     // Limpa o conteúdo existente
     cartItemsDiv.innerHTML = '';
@@ -129,6 +149,7 @@ function removeItem(index) {
 }
 
 async function finalizeOrder() {
+    agruparCarrinho();
     const paymentMethod = document.getElementById('payment-method').value;
     const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
     const clienteId = localStorage.getItem('idCliente');

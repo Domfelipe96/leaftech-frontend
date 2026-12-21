@@ -16,6 +16,20 @@ async function cadastrarCliente(event) {
     const bairro = document.getElementById('bairro').value;
     const cidade = document.getElementById('cidade').value;
 
+    // Validações das máscaras antes de enviar
+    if (telefone.replace(/\D/g, '').length < 10) {
+        alert('Informe um telefone válido com DDD, ex.: (11) 99999-9999.');
+        return;
+    }
+    if (senha.length < 6) {
+        alert('A senha precisa ter pelo menos 6 caracteres.');
+        return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim().toLowerCase())) {
+        alert('Informe um e-mail válido.');
+        return;
+    }
+
     // Preparando o objeto de dados do cliente
     const clienteData = {
         nome,
@@ -96,4 +110,41 @@ campoEmail.addEventListener('blur', async () => {
     } catch (error) {
         console.error('Erro ao verificar e-mail:', error);
     }
+});
+
+// Máscaras para evitar preenchimento errado
+const campoTelefone = document.getElementById('telefone');
+campoTelefone.addEventListener('input', () => {
+    let digitos = campoTelefone.value.replace(/\D/g, '').slice(0, 11);
+    if (digitos.length === 11) {
+        digitos = `(${digitos.slice(0, 2)}) ${digitos.slice(2, 7)}-${digitos.slice(7)}`;
+    } else if (digitos.length > 6) {
+        digitos = `(${digitos.slice(0, 2)}) ${digitos.slice(2, 6)}-${digitos.slice(6)}`;
+    } else if (digitos.length > 2) {
+        digitos = `(${digitos.slice(0, 2)}) ${digitos.slice(2)}`;
+    } else if (digitos.length > 0) {
+        digitos = `(${digitos}`;
+    }
+    campoTelefone.value = digitos;
+});
+
+const campoNumero = document.getElementById('number');
+campoNumero.addEventListener('input', () => {
+    campoNumero.value = campoNumero.value.replace(/\D/g, '').slice(0, 10);
+});
+
+// Nome, bairro e cidade: sem números; espaços duplicados removidos ao sair
+['nome', 'bairro', 'cidade'].forEach(id => {
+    const campo = document.getElementById(id);
+    campo.addEventListener('input', () => {
+        campo.value = campo.value.replace(/[0-9]/g, '');
+    });
+    campo.addEventListener('blur', () => {
+        campo.value = campo.value.trim().replace(/\s+/g, ' ');
+    });
+});
+
+// E-mail sempre em minúsculas e sem espaços
+campoEmail.addEventListener('input', () => {
+    campoEmail.value = campoEmail.value.trim().toLowerCase();
 });
