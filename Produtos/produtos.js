@@ -1,5 +1,30 @@
 let todosProdutos = [];
 let categoriaSelecionada = 'Todos';
+let termoBusca = '';
+
+function normalizarTexto(texto) {
+    return (texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+// Aplica categoria + busca juntos
+function aplicarFiltros() {
+    const termo = normalizarTexto(termoBusca.trim());
+    const filtrados = todosProdutos.filter(p =>
+        (categoriaSelecionada === 'Todos' || p.categoria === categoriaSelecionada) &&
+        (!termo || normalizarTexto(p.nome).includes(termo) ||
+         normalizarTexto(p.descricao).includes(termo) ||
+         normalizarTexto(p.categoria).includes(termo)));
+    exibirProdutos(filtrados);
+}
+
+function configurarBusca() {
+    const campo = document.getElementById('busca-produtos');
+    if (!campo) return;
+    campo.addEventListener('input', () => {
+        termoBusca = campo.value;
+        aplicarFiltros();
+    });
+}
 
 // Filtro por categoria (botões em formato de pílula)
 function configurarFiltroCategorias() {
@@ -8,10 +33,7 @@ function configurarFiltroCategorias() {
             categoriaSelecionada = botao.dataset.categoria;
             document.querySelectorAll('.filtro-categoria').forEach(b =>
                 b.classList.toggle('ativo', b === botao));
-            const filtrados = categoriaSelecionada === 'Todos'
-                ? todosProdutos
-                : todosProdutos.filter(p => p.categoria === categoriaSelecionada);
-            exibirProdutos(filtrados);
+            aplicarFiltros();
         });
     });
 }
@@ -29,7 +51,7 @@ function exibirProdutos(produtos) {
     produtosLista.innerHTML = '';
 
     if (produtos.length === 0) {
-        produtosLista.innerHTML = '<p>Nenhum produto disponível.</p>';
+        produtosLista.innerHTML = '<p>Nenhum produto encontrado para essa busca.</p>';
         return;
     }
 
@@ -74,12 +96,15 @@ function exibirProdutos(produtos) {
                 ${produto.categoria ? `<span class="categoria-badge">${produto.categoria}</span>` : ''}
                 <p class="product-description">${produto.descricao || 'Descrição não disponível.'}</p>
                 <p>R$ ${produto.preco?.toFixed(2) || '0.00'}</p>
+                ${(produto.estoque ?? 0) > 0
+                    ? `<span class="estoque-badge">Em estoque: ${produto.estoque}</span>`
+                    : '<span class="estoque-badge esgotado">Esgotado</span>'}
                 <div class="quantity-selector">
                     <button class="btn decrease-quantity" data-id="${produto._id}" data-action="decrease">-</button>
-                    <input type="number" class="quantity-input" value="1" min="1" data-id="${produto._id}" />
+                    <input type="number" class="quantity-input" value="1" min="1" max="${produto.estoque ?? 1}" data-id="${produto._id}" />
                     <button class="btn increase-quantity" data-id="${produto._id}" data-action="increase">+</button>
                 </div>
-                <button class="btn add-to-cart" data-id="${produto._id}" data-nome="${produto.nome}" data-preco="${produto.preco}">Adicionar ao Carrinho</button>
+                <button class="btn add-to-cart" data-id="${produto._id}" data-nome="${produto.nome}" data-preco="${produto.preco}" ${(produto.estoque ?? 0) > 0 ? '' : 'disabled'}>${(produto.estoque ?? 0) > 0 ? 'Adicionar ao Carrinho' : 'Esgotado'}</button>
             </div>
         `;
 
@@ -110,7 +135,8 @@ function configurarBotoesQuantidade() {
     document.querySelectorAll('.increase-quantity').forEach(button => {
         button.addEventListener('click', () => {
             const input = document.querySelector(`.quantity-input[data-id="${button.getAttribute('data-id')}"]`);
-            input.value = parseInt(input.value) + 1;
+            const maximo = parseInt(input.max) || Infinity;
+            if (parseInt(input.value) < maximo) input.value = parseInt(input.value) + 1;
         });
     });
 
@@ -156,6 +182,7 @@ async function obterProdutos() {
 
             todosProdutos = await response.json();
             configurarFiltroCategorias();
+            configurarBusca();
             exibirProdutos(todosProdutos); // Exibe os produtos na página
             return;
         } catch (error) {
