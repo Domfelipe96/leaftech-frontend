@@ -33,8 +33,9 @@ document.getElementById('loginForm').addEventListener('submit', async function (
             if (clienteEncontrado.perfil === 'gestor') {
                 mostrarDashboard();
             } else {
-                // Cliente comum: direto para a loja, sem gráficos/controles.
-                window.location.href = './Produtos/produtos.html';
+                // Cliente comum: abre o Meu Perfil (dados + pedidos dele),
+                // sem gráficos/controles de gestor.
+                window.location.href = './Perfil/perfil.html';
             }
         } else {
             // Falha no login
@@ -98,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
     } else if (isLoggedIn === 'true' && perfil === 'gestor') {
         mostrarDashboard();
     } else if (isLoggedIn === 'true') {
-        window.location.href = './Produtos/produtos.html';
+        window.location.href = './Perfil/perfil.html';
     } else {
         // Se não estiver logado, oculta o dashboard
         document.querySelector('header').style.display = 'none';
@@ -114,7 +115,7 @@ document.getElementById('inicioBtn').addEventListener('click', function () {
     if (isLoggedIn === 'true' && localStorage.getItem('perfilCliente') === 'gestor') {
         mostrarDashboard();
     } else if (isLoggedIn === 'true') {
-        window.location.href = './Produtos/produtos.html';
+        window.location.href = './Perfil/perfil.html';
     }
 });
 

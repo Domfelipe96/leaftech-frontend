@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaf Tech - Meu Perfil</title>
+    <link rel="stylesheet" href="styleperfil.css?v=1">
+    <link rel="stylesheet" href="../responsivo.css?v=8">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Leaf Tech - Meu Perfil</div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="../Produtos/produtos.html">Produtos</a></li>
+                <li><a href="../Carrinhos/carrinho.html">Carrinho</a></li>
+                <li><a href="./perfil.html">Meu Perfil</a></li>
+                <li><a href="../Dashboard/dashboard.html">Vendas</a></li>
+                <li><a href="#" id="sairBtn">Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="perfil-container">
+        <section class="cartao-perfil" aria-label="Dados do cliente">
+            <div class="avatar-perfil" id="avatarPerfil" aria-hidden="true">🌿</div>
+            <h1 id="nomeCliente">Meu Perfil</h1>
+            <p class="descricao-perfil" id="descricaoPerfil">Carregando seus dados...</p>
+            <ul class="dados-perfil">
+                <li><strong>E-mail:</strong> <span id="emailCliente">-</span></li>
+                <li><strong>Telefone:</strong> <span id="telefoneCliente">-</span></li>
+                <li><strong>Endereço:</strong> <span id="enderecoCliente">-</span></li>
+            </ul>
+            <a class="botao-loja" href="../Produtos/produtos.html">Ir para a loja</a>
+        </section>
+
+        <section class="pedidos" aria-label="Meus pedidos">
+            <h2>Meus pedidos</h2>
+            <p id="avisoPedidos" class="aviso-pedidos">Carregando seus pedidos... se o servidor estiver acordando, pode levar alguns segundos.</p>
+            <div id="listaPedidos"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Leaf Tech. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="../config.js?v=2"></script>
+    <script src="perfil.js?v=1"></script>
+    <script src="../sessao.js?v=2"></script>
+</body>
+</html>
