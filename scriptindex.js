@@ -1,15 +1,14 @@
-// Função para obter os clientes cadastrados (simulação de chamada para o servidor ou API)
-async function obterClientes() {
-    try {
-        const response = await fetch(`${API_BASE_URL}/clientes`);
-        if (!response.ok) {
-            throw new Error('Erro ao obter clientes');
-        }
-        return await response.json();
-    } catch (error) {
-        console.error('Erro na chamada da API:', error);
-        throw error;
-    }
+// Login conferido no servidor (POST /login): o navegador nunca baixa a
+// lista de clientes nem recebe senha de ninguém.
+async function fazerLogin(email, senha) {
+    const response = await fetch(`${API_BASE_URL}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: email, password: senha }),
+    });
+    if (response.status === 401) return null;
+    if (!response.ok) throw new Error('Erro ao verificar login');
+    return await response.json();
 }
 
 // Função para verificar o login
@@ -20,20 +19,14 @@ document.getElementById('loginForm').addEventListener('submit', async function (
     const inputPassword = document.getElementById('password').value.trim();
 
     try {
-        // Obtém os clientes cadastrados
-        const clientes = await obterClientes();
-
-        // Verifica se o email e a senha correspondem a um cliente cadastrado
-        const clienteEncontrado = clientes.find(cliente =>
-            cliente.dados_pessoais.email === inputEmail && cliente.dados_pessoais.senha === inputPassword
-        );
+        const clienteEncontrado = await fazerLogin(inputEmail, inputPassword);
 
         if (clienteEncontrado) {
             // Sucesso no login - salva o estado no localStorage
             localStorage.setItem('isLoggedIn', 'true');
             localStorage.setItem('idCliente', clienteEncontrado._id);
             localStorage.setItem('nomeCliente', clienteEncontrado.nome);
-            localStorage.setItem('clienteEndereco', clienteEncontrado.endereco.rua);
+            localStorage.setItem('clienteEndereco', clienteEncontrado.endereco?.rua || '');
 
             mostrarDashboard();
         } else {

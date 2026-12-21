@@ -90,31 +90,8 @@ async function obterMensagem() {
     }
   }
 
-  //*Obter todos os clientes
-  async function obterClientes() {
-    try {
-      const response = await fetch(`${API_BASE_URL}/clientes`, { method: 'GET' });
-      if (!response.ok) throw new Error(`Erro: ${response.status}`);
-      const data = await response.json();
-      console.log('Clientes:', data);
-      return data;
-    } catch (error) {
-      console.error('Erro ao obter clientes:', error);
-    }
-  }
-
-  //*Obter cliente por ID
-  async function obterClientePorId(clienteId) {
-    try {
-      const response = await fetch(`${API_BASE_URL}/clientes/${clienteId}`, { method: 'GET' });
-      if (!response.ok) throw new Error(`Erro: ${response.status}`);
-      const data = await response.json();
-      console.log('Cliente encontrado:', data);
-      return data;
-    } catch (error) {
-      console.error('Erro ao obter cliente:', error);
-    }
-  }
+  // Listar/buscar clientes é rota só de administrador no backend
+  // (dados pessoais não são públicos); o frontend não usa essas rotas.
 
   //*Login do cliente
   async function loginCliente(credentials) {

@@ -1,15 +1,14 @@
-// Função para obter os clientes cadastrados (simulação de chamada para o servidor ou API)
-async function obterClientes() {
-    try {
-        const response = await fetch(`${API_BASE_URL}/clientes`);
-        if (!response.ok) {
-            throw new Error(`Erro ao obter clientes: ${response.status}`);
-        }
-        return await response.json();
-    } catch (error) {
-        console.error('Erro na chamada da API:', error);
-        throw error; // Relança o erro para ser tratado posteriormente
-    }
+// Recuperação pedida ao servidor (POST /recuperar-senha), que responde de
+// forma genérica sem revelar se o e-mail está cadastrado. O navegador não
+// baixa mais a lista de clientes.
+async function pedirRecuperacao(email) {
+    const response = await fetch(`${API_BASE_URL}/recuperar-senha`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+    });
+    if (!response.ok) throw new Error(`Erro ao pedir recuperação: ${response.status}`);
+    return await response.json();
 }
 
 // Função para verificar o formato do e-mail
@@ -38,22 +37,8 @@ async function verificarEmail(event) {
     }
 
     try {
-        // Obtém os clientes cadastrados
-        const clientes = await obterClientes();
-
-        // Procura o cliente pelo e-mail
-        const clienteEncontrado = clientes.find(
-            cliente => cliente.dados_pessoais.email === email
-        );
-
-        if (clienteEncontrado) {
-            exibirMensagem(
-                `E-mail encontrado! Enviaremos instruções para ${email}`,
-                'green'
-            );
-        } else {
-            exibirMensagem('E-mail não cadastrado!', 'red');
-        }
+        const resultado = await pedirRecuperacao(email);
+        exibirMensagem(resultado.message, 'green');
     } catch (error) {
         exibirMensagem('Erro ao verificar e-mail. Tente novamente mais tarde.', 'red');
     }
