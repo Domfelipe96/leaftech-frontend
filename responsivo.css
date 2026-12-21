@@ -142,3 +142,134 @@ table {
         width: 100%;
     }
 }
+
+/* ===== Centralização dinâmica de todas as páginas (celular e desktop) =====
+   Todo cartão/conteúdo principal: largura fluida com teto, margens
+   automáticas dos dois lados — centraliza em qualquer tamanho de tela,
+   sem margem fixa empurrando para um lado. */
+.container,
+.form-container,
+.carrinho,
+.detalhes-produtos,
+.produtos-list,
+.login-container,
+.dashboard {
+    margin-left: auto;
+    margin-right: auto;
+}
+.container,
+.form-container {
+    width: min(600px, calc(100% - 32px));
+}
+.carrinho {
+    width: min(900px, calc(100% - 32px));
+}
+.detalhes-produtos {
+    width: min(800px, calc(100% - 32px));
+}
+.produtos-list {
+    width: min(1200px, calc(100% - 32px));
+}
+.dashboard {
+    width: min(1200px, calc(100% - 32px));
+}
+.login-container {
+    width: min(400px, calc(100% - 32px));
+}
+.login-container input,
+.login-container button {
+    width: 100%;
+}
+.hero {
+    text-align: center;
+    width: min(1200px, calc(100% - 32px));
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Vendas (dashboard): conteúdo centralizado com teto de largura */
+.dashboard-main {
+    width: min(1200px, calc(100% - 32px));
+    margin: 24px auto;
+}
+.dashboard-main section {
+    margin-bottom: 24px;
+}
+
+/* Itens de carrinho e de detalhes quebram em vez de espremer */
+.cart-item,
+.menu-item {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+}
+#cart-total {
+    text-align: center;
+}
+.carrinho button {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Delivery: cartão centralizado sem ficar atrás do cabeçalho/rodapé fixos */
+.delivery-status {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 768px) {
+    /* Cabeçalho centralizado no celular */
+    .header, header {
+        justify-content: center;
+        text-align: center;
+    }
+    nav ul, header ul {
+        justify-content: center;
+    }
+    .container,
+    .form-container {
+        margin-top: 24px;
+        margin-bottom: 24px;
+        padding: 20px 16px;
+    }
+    .carrinho,
+    .detalhes-produtos {
+        margin-top: 16px;
+        margin-bottom: 16px;
+        padding: 20px 16px;
+    }
+    .produtos-list {
+        margin-top: 24px;
+        margin-bottom: 24px;
+        text-align: center;
+    }
+    .dashboard {
+        margin: 12px auto;
+        padding: 16px;
+    }
+    .delivery-status {
+        padding: 24px 16px;
+        margin-bottom: 24px;
+    }
+    #status-display {
+        font-size: 1.4em;
+    }
+}
+
+/* Título do catálogo centralizado também no desktop */
+.produtos-list h1 {
+    text-align: center;
+}
+
+/* Delivery em telas baixas: rola em vez de cortar atrás dos fixos */
+body:has(.delivery-status) {
+    height: auto;
+    min-height: 100vh;
+    justify-content: flex-start;
+}
+body:has(.delivery-status) main {
+    width: min(600px, 100%);
+    margin: 96px auto 72px;
+}
