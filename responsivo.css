@@ -357,3 +357,27 @@ nav ul li {
     line-height: inherit;
     vertical-align: baseline;
 }
+
+/* Menu do cabeçalho sempre na horizontal */
+nav ul {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 14px;
+}
+nav ul li {
+    margin: 0;
+    white-space: nowrap;
+}
+@media (max-width: 768px) {
+    .header, header {
+        flex-direction: column;
+        align-items: center;
+    }
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+        font-size: 15px;
+    }
+}
