@@ -148,23 +148,27 @@ footer {
 
 /* Estilo para os botões de quantidade */
 .quantity-selector button {
-    font-size: 14px; /* Aumenta a fonte para ficar mais visível */
-    padding: 4px 8px; /* Ajusta o padding para dar espaço dentro do botão */
-    width: 25px; /* Diminuindo a largura do botão */
-    height: 25px; /* Ajustando a altura do botão */
-    border: 2px solid black; /* Adiciona um contorno preto */
+    box-sizing: border-box;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1;
+    border: 2px solid black;
     background-color: #00aeff;
     cursor: pointer;
     text-align: center;
-    border-radius: 5px; /* Borda arredondada, semelhante ao botão de adicionar ao carrinho */
+    border-radius: 5px;
 }
 
 /* Estilo para o input de quantidade */
 .quantity-selector .quantity-input {
-    width: 30px; /* Largura reduzida para o campo de quantidade */
-    padding: 3px;
+    box-sizing: border-box;
+    width: 56px;
+    height: 36px;
+    padding: 0 4px;
     text-align: center;
-    font-size: 12px; /* Tamanho de fonte menor */
-    border: 2px solid black; /* Contorno preto, semelhante aos botões */
-    border-radius: 5px; /* Borda arredondada */
+    font-size: 16px;
+    border: 2px solid black;
+    border-radius: 5px;
 }

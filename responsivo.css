@@ -340,3 +340,20 @@ body:has(.delivery-status) main {
     background: transparent !important;
     color: #1a7f37;
 }
+
+/* Cabeçalho: itens alinhados na mesma linha, Sair igual aos links */
+nav ul {
+    align-items: center;
+}
+nav ul li {
+    display: flex;
+    align-items: center;
+}
+.logout-button {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    line-height: inherit;
+    vertical-align: baseline;
+}
