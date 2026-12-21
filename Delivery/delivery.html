@@ -7,6 +7,7 @@
     <title>Rastreamento de Entrega</title>
     <link rel="stylesheet" href="styledelivery.css?v=2">
     <link rel="stylesheet" href="../responsivo.css?v=2">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 
 <body>
@@ -24,8 +25,9 @@
             <p><strong>Tempo restante:</strong> <span id="time-remaining">04:00</span></p>
             <!-- Tempo inicial para 4 minutos -->
 
-            <!-- Imagem do mapa -->
-            <img id="map-image" src="mapa.jpg" alt="Mapa de entrega" />
+            <!-- Mapa interativo animado (com imagem de reserva) -->
+            <div id="mapa-entrega" role="img" aria-label="Mapa interativo de entrega"></div>
+            <img id="map-image" src="mapa.jpg" alt="Mapa de entrega" style="display: none;" />
 
             <!-- Botão para confirmar a entrega -->
             <button id="confirm-delivery" style="display: none;" disabled>Aguarde...</button>
@@ -36,7 +38,8 @@
     </footer>
 
     <!-- Script que controla o status e o tempo da entrega -->
-    <script src="scriptdelivey.js?v=2"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="scriptdelivey.js?v=3"></script>
 </body>
 
 </html>
