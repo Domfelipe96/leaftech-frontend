@@ -63,6 +63,20 @@ function mostrarMensagem(texto, cor) {
     messageElement.textContent = texto;
 }
 
+// Login automático por link de demonstração (?email=...&senha=...)
+// Preenche o formulário e envia sozinho. Use apenas com a conta de teste:
+// quem tiver o link entra nessa conta.
+document.addEventListener('DOMContentLoaded', function () {
+    const params = new URLSearchParams(window.location.search);
+    const emailDemo = params.get('email');
+    const senhaDemo = params.get('senha');
+    if (emailDemo && senhaDemo && localStorage.getItem('isLoggedIn') !== 'true') {
+        document.getElementById('username').value = emailDemo;
+        document.getElementById('password').value = senhaDemo;
+        document.getElementById('loginForm').requestSubmit();
+    }
+});
+
 // Verifica se o usuário está logado ao carregar a página
 document.addEventListener('DOMContentLoaded', function () {
     const isLoggedIn = localStorage.getItem('isLoggedIn');
