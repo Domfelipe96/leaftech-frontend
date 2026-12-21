@@ -115,3 +115,30 @@ table {
         width: calc(100% - 40px);
     }
 }
+
+/* Itens de produto cabem na tela do celular, botão incluído */
+.product-item {
+    width: calc(100% - 24px);
+    flex-wrap: wrap;
+}
+.product-details {
+    flex-wrap: wrap;
+    min-width: 0;
+}
+.product-name, .product-description {
+    overflow-wrap: anywhere;
+}
+@media (max-width: 768px) {
+    .product-item {
+        padding: 16px;
+        gap: 12px;
+    }
+    .product-details {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .product-details .btn, .product-item button {
+        width: 100%;
+    }
+}

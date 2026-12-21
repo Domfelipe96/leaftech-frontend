@@ -15,6 +15,7 @@ async function createSale(clienteId, produtosComQuantidade, endereco, formaPagam
         });
 
         if (!response.ok) throw new Error(`Erro: ${response.status}`);
+        return true;
 
         console.log(JSON.stringify({
             cliente: clienteId,
@@ -23,6 +24,8 @@ async function createSale(clienteId, produtosComQuantidade, endereco, formaPagam
         }))
        // alert('Venda registrada com sucesso!');
     } catch (error) {
+        console.error('Erro ao registrar a venda:', error);
+        return false;
     }
 }
 
@@ -104,7 +107,7 @@ function removeItem(index) {
     showCartItems(); // Atualiza a exibição do carrinho
 }
 
-function finalizeOrder() {
+async function finalizeOrder() {
     const paymentMethod = document.getElementById('payment-method').value;
     const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
     const clienteId = localStorage.getItem('idCliente');
@@ -121,8 +124,13 @@ function finalizeOrder() {
         quantidade: item.quantidade || 1 // Garante que a quantidade seja enviada
     }));
 
-    // Chama a API para registrar a venda com quantidade
-    createSale(clienteId, produtosComQuantidade, endereco, paymentMethod);
+    // Registra a venda na API e só avança depois da confirmação,
+    // para o redirecionamento não cancelar o registro.
+    const vendaRegistrada = await createSale(clienteId, produtosComQuantidade, endereco, paymentMethod);
+    if (!vendaRegistrada) {
+        alert('Não foi possível registrar o pedido. Tente novamente.');
+        return;
+    }
 
     // Após o registro, salva informações locais (opcional)
     const totalOrderValue = carrinho.reduce((acc, item) => acc + parseFloat(item.preco) * (item.quantidade || 1), 0);
