@@ -19,8 +19,7 @@ document.getElementById('loginForm').addEventListener('submit', async function (
     const inputPassword = document.getElementById('password').value.trim();
 
     try {
-        const resposta = await fazerLogin(inputEmail, inputPassword);
-        const clienteEncontrado = resposta && (resposta.cliente || resposta);
+        const clienteEncontrado = await fazerLogin(inputEmail, inputPassword);
 
         if (clienteEncontrado) {
             // Sucesso no login - salva o estado no localStorage
@@ -28,15 +27,8 @@ document.getElementById('loginForm').addEventListener('submit', async function (
             localStorage.setItem('idCliente', clienteEncontrado._id);
             localStorage.setItem('nomeCliente', clienteEncontrado.nome);
             localStorage.setItem('clienteEndereco', clienteEncontrado.endereco?.rua || '');
-            localStorage.setItem('perfilCliente', resposta.perfil || clienteEncontrado.perfil || 'cliente');
-            if (resposta.token) localStorage.setItem('tokenSessao', resposta.token);
 
-            if ((resposta.perfil || clienteEncontrado.perfil) === 'gestor') {
-                mostrarDashboard();
-            } else {
-                // Cliente comum: direto para a loja, sem gráficos/controles.
-                window.location.href = './Produtos/produtos.html';
-            }
+            mostrarDashboard();
         } else {
             // Falha no login
             mostrarMensagem('Usuário ou senha incorretos!', 'red');
@@ -82,10 +74,8 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
     const isLoggedIn = localStorage.getItem('isLoggedIn');
 
-    if (isLoggedIn === 'true' && localStorage.getItem('perfilCliente') === 'gestor') {
+    if (isLoggedIn === 'true') {
         mostrarDashboard();
-    } else if (isLoggedIn === 'true') {
-        window.location.href = './Produtos/produtos.html';
     } else {
         // Se não estiver logado, oculta o dashboard
         document.querySelector('header').style.display = 'none';
@@ -110,8 +100,6 @@ document.getElementById('logoutBtn').addEventListener('click', function () {
     localStorage.removeItem('idCliente');
     localStorage.removeItem('nomeCliente');
     localStorage.removeItem('clienteEndereco');
-    localStorage.removeItem('perfilCliente');
-    localStorage.removeItem('tokenSessao');
 
     // Oculta o dashboard e exibe o formulário de login
     document.querySelector('header').style.display = 'none';

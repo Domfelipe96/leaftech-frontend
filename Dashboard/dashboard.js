@@ -3,10 +3,7 @@
 // Busca as vendas da API; localStorage só como reserva se a API falhar.
 async function buscarVendas() {
     try {
-        const token = localStorage.getItem('tokenSessao');
-        const response = await fetch(`${API_BASE_URL}/vendas`, {
-            headers: token ? { Authorization: `Bearer ${token}` } : {},
-        });
+        const response = await fetch(`${API_BASE_URL}/vendas`);
         if (!response.ok) throw new Error('API indisponível');
         const vendas = await response.json();
         return vendas.map(venda => {
