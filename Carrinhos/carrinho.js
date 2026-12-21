@@ -1,4 +1,4 @@
-async function createSale(clienteId, produtosComQuantidade, endereco) {
+async function createSale(clienteId, produtosComQuantidade, endereco, formaPagamento) {
     try {
         console.log(produtosComQuantidade);
         const response = await fetch(`${API_BASE_URL}/vendas`, {
@@ -9,7 +9,8 @@ async function createSale(clienteId, produtosComQuantidade, endereco) {
             body: JSON.stringify({
                 cliente: clienteId,
                 produtos: produtosComQuantidade,
-                endereco: endereco
+                endereco: endereco,
+                forma_pagamento: formaPagamento
             }),
         });
 
@@ -121,7 +122,7 @@ function finalizeOrder() {
     }));
 
     // Chama a API para registrar a venda com quantidade
-    createSale(clienteId, produtosComQuantidade, endereco);
+    createSale(clienteId, produtosComQuantidade, endereco, paymentMethod);
 
     // Após o registro, salva informações locais (opcional)
     const totalOrderValue = carrinho.reduce((acc, item) => acc + parseFloat(item.preco) * (item.quantidade || 1), 0);

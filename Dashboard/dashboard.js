@@ -1,6 +1,29 @@
 // Função para carregar os dados de vendas
-function loadSalesData() {
-    const allSales = JSON.parse(localStorage.getItem('todasVendas')) || [];
+
+// Busca as vendas da API; localStorage só como reserva se a API falhar.
+async function buscarVendas() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/vendas`);
+        if (!response.ok) throw new Error('API indisponível');
+        const vendas = await response.json();
+        return vendas.map(venda => {
+            const itens = (venda.itens && venda.itens.length)
+                ? venda.itens.filter(i => i.produto).map(i => ({ nome: i.produto.nome, preco: i.produto.preco, quantidade: i.quantidade || 1 }))
+                : (venda.produtos || []).map(p => ({ nome: p.nome, preco: p.preco, quantidade: 1 }));
+            return {
+                items: itens,
+                paymentMethod: venda.forma_pagamento || 'Não informado',
+                date: venda.createdAt || null,
+                total: venda.valor_total
+            };
+        });
+    } catch (error) {
+        return JSON.parse(localStorage.getItem('todasVendas')) || [];
+    }
+}
+
+async function loadSalesData() {
+    const allSales = await buscarVendas();
     let totalRevenue = 0; // Inicializa a variável para a receita total
 
     // Limpa a lista antes de carregar
@@ -9,7 +32,7 @@ function loadSalesData() {
 
     allSales.forEach(sale => {
         // Calcula o total de cada venda
-        const saleTotal = sale.items.reduce((acc, item) => acc + parseFloat(item.preco) * (item.quantidade || 1), 0);
+        const saleTotal = sale.total != null ? sale.total : sale.items.reduce((acc, item) => acc + parseFloat(item.preco) * (item.quantidade || 1), 0);
         totalRevenue += saleTotal; // Soma o total de cada venda ao total geral
 
         // Exibe os produtos da venda como uma lista
@@ -20,7 +43,7 @@ function loadSalesData() {
         row.innerHTML = `
             <td>${products}</td>
             <td>R$ ${saleTotal.toFixed(2)}</td>
-            <td>${new Date(sale.date).toLocaleString()}</td>
+            <td>${sale.date ? new Date(sale.date).toLocaleString() : '—'}</td>
             <td>${sale.paymentMethod || 'Não informado'}</td>
         `;
         salesList.appendChild(row);
