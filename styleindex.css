@@ -136,18 +136,19 @@ nav ul li a:hover {
     text-align: center;
 }
 
-/* Estilo do botão Sair */
+/* Botão Sair no mesmo padrão dos outros itens do cabeçalho */
 .logout-button {
-    background-color: #dc3545;
-    color: white;
-    padding: 10px;
+    background: none;
+    color: yellow;
+    padding: 0;
     border: none;
-    border-radius: 3px;
+    font: inherit;
     cursor: pointer;
 }
 
 .logout-button:hover {
-    background-color: #c82333;
+    background: none;
+    text-decoration: underline;
 }
 
 /* Rodapé */
