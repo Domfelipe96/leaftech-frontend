@@ -43,17 +43,22 @@ nav ul li a:hover {
     text-decoration: underline;
 }
 
-/* Container centralizado */
+/* Container centralizado no celular e no desktop */
 .container {
     background-color: #ffffff; /* Fundo branco */
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     padding: 20px 30px;
-    width: 100%;
-    max-width: 600px;
+    width: min(600px, calc(100% - 32px));
     text-align: center;
-    margin-top: 50px;
-    margin-left: 550px;
+    margin: 50px auto;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 16px;
+        margin: 24px auto;
+    }
 }
 
 /* Títulos */
@@ -73,13 +78,15 @@ p {
 /* Flexbox para linha de formulários */
 .form-row {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 20px; /* Aumentando o espaçamento entre os campos */
     margin-bottom: 25px; /* Adicionando espaçamento entre as linhas */
 }
 
 .form-row input {
-    width: 48%; /* Dois campos por linha, com espaçamento */
+    flex: 1 1 220px; /* Dois campos por linha no desktop, um por linha no celular */
+    min-width: 0;
     padding: 15px; /* Aumentando o padding para aumentar o tamanho dos campos */
     font-size: 16px; /* Aumentando o tamanho da fonte */
     border: 1px solid #ddd;
