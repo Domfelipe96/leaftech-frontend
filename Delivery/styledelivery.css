@@ -50,8 +50,8 @@ header h1 {
 /* Estilo do botão "Sair" */
 #logout-btn {
     padding: 10px 20px;
-    background-color: #ff4d4d; /* Cor do botão */
-    color: white;
+    background: none;
+    color: yellow;
     border: none;
     cursor: pointer;
     font-size: 16px;
@@ -59,7 +59,7 @@ header h1 {
 }
 
 #logout-btn:hover {
-    background-color: #e60000; /* Cor ao passar o mouse */
+    text-decoration: underline;
 }
 
 /* Área principal */

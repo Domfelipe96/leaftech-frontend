@@ -95,17 +95,23 @@ function showCartItems() {
         const itemDiv = document.createElement('div');
         itemDiv.classList.add('cart-item');
         itemDiv.innerHTML = `
-            <div class="product-image">
-                <img src="${imagemProduto}" alt="${item.nome}" />
+            <div class="cart-item-topo">
+                <div class="product-image">
+                    <img src="${imagemProduto}" alt="${item.nome}" />
+                </div>
+                <div class="cart-item-info">
+                    <h3>${item.nome}</h3>
+                    <p>R$ ${preco.toFixed(2)} x ${quantidade} = R$ ${(preco * quantidade).toFixed(2)}</p>
+                </div>
             </div>
-            <h3>${item.nome}</h3>
-            <div>
-                <button onclick="updateItemQuantity(${index}, -1)">-</button>
-                <span>${quantidade}</span>
-                <button onclick="updateItemQuantity(${index}, 1)">+</button>
+            <div class="cart-item-acoes">
+                <div class="quantity-controls">
+                    <button onclick="updateItemQuantity(${index}, -1)" aria-label="Diminuir quantidade">-</button>
+                    <span class="quantidade-atual">${quantidade}</span>
+                    <button onclick="updateItemQuantity(${index}, 1)" aria-label="Aumentar quantidade">+</button>
+                </div>
+                <button class="remover-item" onclick="removeItem(${index})">Remover</button>
             </div>
-            <p>R$ ${preco.toFixed(2)} x ${quantidade} = R$ ${(preco * quantidade).toFixed(2)}</p>
-            <button onclick="removeItem(${index})">Remover</button>
         `;
         cartItemsDiv.appendChild(itemDiv);
         total += preco * quantidade; // Calcula o total com a quantidade
