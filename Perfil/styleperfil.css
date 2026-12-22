@@ -171,3 +171,9 @@ footer {
     color: #555;
     padding: 16px;
 }
+
+.pedido-status { font-weight: bold; color: #0077b6; margin: 4px 0 8px; }
+.pedido-status.cancelado { color: #c0392b; }
+.pedido-etapas { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 12px; }
+.pedido-etapas li { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #eee; color: #777; }
+.pedido-etapas li.feita { background: #00aeff; color: #fff; font-weight: bold; }

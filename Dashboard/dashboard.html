@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
-    <link rel="stylesheet" href="dashboard.css?v=3">
+    <link rel="stylesheet" href="dashboard.css?v=4">
     <link rel="stylesheet" href="../responsivo.css?v=8">
 </head>
 
@@ -39,6 +39,7 @@
                         <th>Total da Venda:</th>
                         <th>Data / Hora:</th>
                         <th>Forma de Pagamento:</th>
+                        <th>Status do Pedido:</th>
                     </tr>
                 </thead>
                 <tbody id="sales-list">
@@ -46,10 +47,19 @@
                 </tbody>
             </table>
         </section>
+
+        <section>
+            <h2>Produtos (editar preço e estoque)</h2>
+            <p id="aviso-produtos">Carregando produtos...</p>
+            <div class="tabela-rolavel"><table>
+                <thead><tr><th>Produto</th><th>Categoria</th><th>Preço (R$)</th><th>Estoque</th><th></th></tr></thead>
+                <tbody id="products-list"></tbody>
+            </table></div>
+        </section>
     </main>
 
     <script src="../config.js?v=2"></script>
-    <script src="dashboard.js?v=6"></script>
+    <script src="dashboard.js?v=7"></script>
     <footer>
         <p>&copy; 2024 Leaf Tech. Todos os direitos reservados.</p>
     </footer>

@@ -65,7 +65,20 @@
             aviso.textContent = pedidos.length === 1
                 ? 'Você tem 1 pedido na Leaf Tech:'
                 : 'Você tem ' + pedidos.length + ' pedidos na Leaf Tech:';
+            const rotulosStatus = {
+                recebido: 'Pedido recebido', preparando: 'Preparando seu pedido',
+                saiu_para_entrega: 'Saiu para entrega', entregue: 'Entregue', cancelado: 'Cancelado',
+            };
+            const etapas = ['recebido', 'preparando', 'saiu_para_entrega', 'entregue'];
             lista.innerHTML = pedidos.map(function (pedido) {
+                const status = pedido.status || 'recebido';
+                const indice = etapas.indexOf(status);
+                const progresso = status === 'cancelado'
+                    ? '<p class="pedido-status cancelado">✕ ' + rotulosStatus[status] + '</p>'
+                    : '<p class="pedido-status">● ' + (rotulosStatus[status] || status) + '</p>' +
+                      '<ol class="pedido-etapas">' + etapas.map(function (etapa, i) {
+                          return '<li class="' + (i <= indice ? 'feita' : '') + '">' + rotulosStatus[etapa] + '</li>';
+                      }).join('') + '</ol>';
                 const data = pedido.data
                     ? new Date(pedido.data).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
                     : 'Data não informada';
@@ -79,6 +92,7 @@
                 return '<article class="pedido">' +
                     '<div class="pedido-cabecalho"><strong>' + data + '</strong>' +
                     '<span>Pagamento: ' + (pedido.forma_pagamento || 'Não informado') + '</span></div>' +
+                    progresso +
                     '<ul class="pedido-itens">' + itens + '</ul>' +
                     '<p class="pedido-total">Total: ' + formatarPreco(pedido.valor_total) + '</p>' +
                     '</article>';

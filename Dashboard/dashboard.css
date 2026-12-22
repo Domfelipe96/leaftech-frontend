@@ -148,3 +148,11 @@ footer {
         margin-bottom: 10px;
     }
 }
+
+.dashboard-main { width: min(1100px, calc(100% - 32px)); margin: 24px auto; flex: 1; }
+.dashboard-main section { background:#fff; border:1px solid #ddd; border-radius:8px; padding:20px; margin-bottom:24px; overflow-x:auto; }
+.tabela-rolavel { overflow-x:auto; }
+.campo-editar { width: 100px; padding: 8px; border: 1px solid #bbb; border-radius: 6px; font-size: 15px; }
+.btn-salvar { background:#00aeff; color:#fff; font-weight:bold; border:0; border-radius:6px; padding:9px 16px; cursor:pointer; }
+.btn-salvar:hover { background:#0077b6; }
+.select-status { padding:8px; border:1px solid #bbb; border-radius:6px; font-size:14px; }

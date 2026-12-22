@@ -89,7 +89,7 @@ function exibirProdutos(produtos) {
 
         produtoItem.innerHTML = `
             <div class="product-image">
-                <img src="${imagemProduto}" alt="${produto.nome}" />
+                <img src="${imagemProduto}" alt="${produto.nome} fresco da Leaf Tech" loading="lazy" width="512" height="512" />
             </div>
             <div class="product-details">
                 <h2 class="product-name">${produto.nome}</h2>
