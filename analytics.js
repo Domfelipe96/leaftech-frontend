@@ -3,7 +3,7 @@
 // - CF_TOKEN: token do site Leaf Tech no Cloudflare Web Analytics
 // - GSC_VERIFICATION: conteúdo da meta tag google-site-verification do Search Console
 (function () {
-  var CF_TOKEN = "";
+  var CF_TOKEN = "e0abd05b5d6945aaa6616dbf8425f0b9";
   var GSC_VERIFICATION = "";
   if (GSC_VERIFICATION) {
     var meta = document.createElement("meta");
