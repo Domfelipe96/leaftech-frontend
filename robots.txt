@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /Dashboard/
+Disallow: /Perfil/
+Disallow: /Carrinhos/
+Disallow: /Delivery/
+Disallow: /RecuperarSenha/
+
+Sitemap: https://domfelipe96.github.io/leaftech-frontend/sitemap.xml
