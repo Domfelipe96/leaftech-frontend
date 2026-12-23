@@ -381,3 +381,98 @@ nav ul li {
         font-size: 15px;
     }
 }
+
+/* ===== Auditoria layout/CSS 2026-12-23 =====
+   Contraste: amarelo/branco sobre o azul da marca (#00aeff) fica em
+   ~2,3:1, ilegível. Texto escuro sobre o mesmo azul: 5,3:1.
+   Identidade (azul) mantida; só a cor do texto sobre ele muda. */
+header, .header, footer,
+header a, .header a, nav ul li a, header ul li a,
+.logout-button, #home-btn, #logout-btn,
+table th, .btn, .btn-salvar, .botao-loja,
+.filtro-categoria.ativo, .pedido-etapas li.feita,
+.login-container button, #confirm-delivery {
+    color: #04344d;
+}
+header a, .header a, nav ul li a, header ul li a, .logout-button {
+    font-weight: bold;
+}
+.btn, .btn-salvar, .botao-loja, .login-container button, #confirm-delivery {
+    font-weight: bold;
+}
+.login-container button { background-color: #00aeff; }
+.btn:hover, .btn-salvar:hover, .botao-loja:hover,
+.login-container button:hover, #confirm-delivery:hover {
+    color: #fff;
+}
+
+/* Menu nunca corta: quebra de linha em tela estreita (antes nowrap
+   + overflow-x hidden escondia itens em ~320px) */
+nav ul, header ul {
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+nav ul li a, header ul li a, .logout-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 4px;
+}
+
+/* Tabelas: layout de tabela no desktop; rolagem horizontal só no celular */
+table { display: table; }
+@media (max-width: 768px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .dashboard-main section { padding: 14px; }
+    .dashboard-main { width: calc(100% - 24px); }
+}
+table th, table td { overflow-wrap: anywhere; }
+
+/* Alvos de toque >= 44px e fonte 16px (sem zoom automático no foco) */
+.quantity-selector button, .quantity-selector .quantity-input,
+.cart-item .quantity-controls button, .quantidade-atual, .remover-item {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+}
+.remover-item { width: auto; }
+.filtro-categoria, .btn-salvar, .select-status, .campo-editar {
+    min-height: 44px;
+    font-size: 16px;
+}
+.campo-editar { width: 96px; }
+.select-status { max-width: 170px; }
+.botao-olho-senha { width: 44px; height: 44px; min-height: 44px; }
+.campo-senha input { padding-right: 52px !important; }
+
+/* Login: formulário ocupa a largura do cartão (antes encolhia) */
+.login-container form { width: 100%; }
+
+/* Produtos no celular: foto e textos centralizados, sem sobra lateral */
+@media (max-width: 768px) {
+    .product-item { justify-content: center; text-align: center; }
+    .product-name, .product-description { text-align: center; }
+    .product-details { align-items: center; }
+    .product-details .btn, .product-item button { min-height: 48px; }
+    .cart-item:hover, .product-item:hover { transform: none; }
+    .pedido-itens li { flex-wrap: wrap; }
+    header h1 { font-size: 20px; }
+}
+
+/* Foco visível para teclado em todos os interativos */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #04344d;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
