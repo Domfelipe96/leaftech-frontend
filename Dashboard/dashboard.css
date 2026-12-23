@@ -163,7 +163,7 @@ footer {
    letra) e o seletor de status herdava fonte diferente do restante.
    Especificidade maior que as regras genéricas de tabela do
    responsivo.css, sem tocar em contraste nem no alvo de toque. */
-.dashboard-main .tabela-vendas {
+.dashboard-main :is(.tabela-vendas, .tabela-produtos) {
     display: table;
     width: 100%;
     min-width: 760px;
@@ -174,8 +174,8 @@ footer {
     color: #222;
     font-variant-numeric: tabular-nums;
 }
-.dashboard-main .tabela-vendas th,
-.dashboard-main .tabela-vendas td {
+.dashboard-main :is(.tabela-vendas, .tabela-produtos) th,
+.dashboard-main :is(.tabela-vendas, .tabela-produtos) td {
     font-family: inherit;
     font-size: inherit;
     line-height: inherit;
@@ -184,12 +184,12 @@ footer {
     vertical-align: middle;
     padding: 12px;
 }
-.dashboard-main .tabela-vendas th {
+.dashboard-main :is(.tabela-vendas, .tabela-produtos) th {
     font-weight: 700;
     line-height: 1.35;
     white-space: nowrap;
 }
-.dashboard-main .tabela-vendas td { font-weight: 400; }
+.dashboard-main :is(.tabela-vendas, .tabela-produtos) td { font-weight: 400; }
 .dashboard-main .tabela-vendas td:first-child { min-width: 180px; }
 .dashboard-main .tabela-vendas td:nth-child(2),
 .dashboard-main .tabela-vendas td:nth-child(3),
@@ -204,11 +204,34 @@ footer {
     max-width: 190px;
 }
 @media (max-width: 768px) {
-    .dashboard-main .tabela-vendas {
+    .dashboard-main :is(.tabela-vendas, .tabela-produtos) {
         min-width: 720px;
         font-size: 15px;
         line-height: 1.45;
     }
-    .dashboard-main .tabela-vendas th,
-    .dashboard-main .tabela-vendas td { padding: 10px; }
+    .dashboard-main :is(.tabela-vendas, .tabela-produtos) th,
+    .dashboard-main :is(.tabela-vendas, .tabela-produtos) td { padding: 10px; }
+}
+
+/* Tabela de produtos: mesma tipografia da lista de vendas. */
+.dashboard-main .tabela-produtos { min-width: 680px; }
+.dashboard-main .tabela-produtos td:first-child { min-width: 160px; }
+.dashboard-main .tabela-produtos td:nth-child(2) { white-space: nowrap; }
+.dashboard-main .tabela-produtos .campo-editar {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    min-height: 44px;
+    font-variant-numeric: tabular-nums;
+}
+.dashboard-main .tabela-produtos .btn-salvar {
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    min-height: 44px;
+    white-space: nowrap;
+}
+@media (max-width: 768px) {
+    .dashboard-main .tabela-produtos { min-width: 640px; }
 }
