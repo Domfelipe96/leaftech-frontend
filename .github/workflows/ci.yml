@@ -1,0 +1,32 @@
+name: CI
+
+# Roda em todo push na main (fluxo atual, direto na main) e em PRs
+# (fluxo opcional com branch). O CI é um sinal de qualidade: ele NÃO
+# bloqueia push na main nem o deploy do GitHub Pages.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Sintaxe JS e links internos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar sintaxe e referências locais
+        run: node scripts/verificar.mjs
