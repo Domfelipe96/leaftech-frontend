@@ -156,3 +156,59 @@ footer {
 .btn-salvar { background:#00aeff; color:#fff; font-weight:bold; border:0; border-radius:6px; padding:9px 16px; cursor:pointer; }
 .btn-salvar:hover { background:#0077b6; }
 .select-status { padding:8px; border:1px solid #bbb; border-radius:6px; font-size:14px; }
+
+/* Lista de vendas: tipografia única e previsível.
+   Corrige a desconfiguração pós-auditoria: o responsivo.css aplicava
+   overflow-wrap:anywhere nas células (quebrando data/produto letra a
+   letra) e o seletor de status herdava fonte diferente do restante.
+   Especificidade maior que as regras genéricas de tabela do
+   responsivo.css, sem tocar em contraste nem no alvo de toque. */
+.dashboard-main .tabela-vendas {
+    display: table;
+    width: 100%;
+    min-width: 760px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #222;
+    font-variant-numeric: tabular-nums;
+}
+.dashboard-main .tabela-vendas th,
+.dashboard-main .tabela-vendas td {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    overflow-wrap: normal;
+    word-break: normal;
+    vertical-align: middle;
+    padding: 12px;
+}
+.dashboard-main .tabela-vendas th {
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+.dashboard-main .tabela-vendas td { font-weight: 400; }
+.dashboard-main .tabela-vendas td:first-child { min-width: 180px; }
+.dashboard-main .tabela-vendas td:nth-child(2),
+.dashboard-main .tabela-vendas td:nth-child(3),
+.dashboard-main .tabela-vendas td:nth-child(4) { white-space: nowrap; }
+.dashboard-main .tabela-vendas .select-status {
+    font-family: inherit;
+    font-size: 16px; /* sem zoom automático ao focar no celular */
+    font-weight: 400;
+    line-height: 1.4;
+    min-height: 44px;
+    width: 100%;
+    max-width: 190px;
+}
+@media (max-width: 768px) {
+    .dashboard-main .tabela-vendas {
+        min-width: 720px;
+        font-size: 15px;
+        line-height: 1.45;
+    }
+    .dashboard-main .tabela-vendas th,
+    .dashboard-main .tabela-vendas td { padding: 10px; }
+}
