@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leaf Tech - Fazenda Urbana</title>
-    <link rel="stylesheet" href="styleprodutos.css?v=7">
+    <link rel="stylesheet" href="styleprodutos.css?v=8">
     <link rel="stylesheet" href="../responsivo.css?v=9">
     <script src="../analytics.js?v=2" defer></script>
 </head>
@@ -33,17 +33,45 @@
             <button type="button" class="filtro-categoria" data-categoria="Verduras e Legumes">Verduras e Legumes</button>
             <button type="button" class="filtro-categoria" data-categoria="Temperos Frescos">Temperos Frescos</button>
         </div>
+        <div class="visualizacao-produtos" role="group" aria-label="Modo de visualização dos produtos">
+            <span>Visualização:</span>
+            <button type="button" class="btn-visualizacao ativo" data-visualizacao="detalhada" aria-pressed="true">Detalhada</button>
+            <button type="button" class="btn-visualizacao" data-visualizacao="resumida" aria-pressed="false">Resumida (ícones)</button>
+        </div>
         <div id="produtos-lista" class="produtos-lista">
             <!-- Produtos serão inseridos aqui dinamicamente -->
         </div>
     </section>
+
+    <div id="produto-modal" class="produto-modal" hidden>
+        <div class="produto-modal-fundo" data-fechar-modal></div>
+        <div class="produto-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-produto-nome">
+            <button type="button" class="produto-modal-fechar" data-fechar-modal aria-label="Fechar descrição do produto">&times;</button>
+            <div class="produto-modal-foto">
+                <img id="modal-produto-imagem" alt="" width="512" height="512" />
+            </div>
+            <div class="produto-modal-detalhes">
+                <h2 id="modal-produto-nome"></h2>
+                <span id="modal-produto-categoria" class="categoria-badge"></span>
+                <p id="modal-produto-descricao" class="product-description"></p>
+                <p id="modal-produto-preco" class="produto-modal-preco"></p>
+                <span id="modal-produto-estoque" class="estoque-badge"></span>
+                <div class="quantity-selector produto-modal-quantidade">
+                    <button type="button" class="btn" id="modal-diminuir" aria-label="Diminuir quantidade">-</button>
+                    <input type="number" class="quantity-input" id="modal-quantidade" value="1" min="1" aria-label="Quantidade" />
+                    <button type="button" class="btn" id="modal-aumentar" aria-label="Aumentar quantidade">+</button>
+                </div>
+                <button type="button" class="btn add-to-cart-modal" id="modal-adicionar">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <p>&copy; 2024 Leaf Tech. Todos os direitos reservados.</p>
     </footer>
 
     <script src="../config.js?v=2"></script>
-    <script src="produtos.js?v=8"></script>
+    <script src="produtos.js?v=9"></script>
     <script src="../sessao.js?v=3"></script>
 </body>
 </html>

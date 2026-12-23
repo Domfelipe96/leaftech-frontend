@@ -1,6 +1,43 @@
 let todosProdutos = [];
 let categoriaSelecionada = 'Todos';
 let termoBusca = '';
+let visualizacaoSelecionada = localStorage.getItem('leaftech-visualizacao-produtos') === 'resumida'
+    ? 'resumida' : 'detalhada';
+let produtoModal = null;
+let ultimoFocoAntesModal = null;
+
+const CAMINHO_IMAGEM = {
+    "Banana": "../Imagens/banana.png",
+    "Maçã": "../Imagens/maça.png",
+    "Manjericão": "../Imagens/manjericao.png",
+    "Hortelã": "../Imagens/hortela.png",
+    "Batata": "../Imagens/batata.png",
+    "Tomate": "../Imagens/tomate.png",
+    "Alface": "../Imagens/alface.png",
+    "Cenoura": "../Imagens/cenoura.png",
+    "Laranja": "../Imagens/laranja.png",
+    "Limão": "../Imagens/limao.png",
+    "Abacaxi": "../Imagens/abacaxi.png",
+    "Morango": "../Imagens/morango.png",
+    "Cebola": "../Imagens/cebola.png",
+    "Pimentão": "../Imagens/pimentao.png",
+    "Couve": "../Imagens/couve.png",
+    "Salsinha": "../Imagens/salsinha.png",
+    "Alecrim": "../Imagens/alecrim.png",
+    "Coentro": "../Imagens/coentro.png",
+    "Cebolinha": "../Imagens/cebolinha.png",
+    "Louro": "../Imagens/louro.png"
+};
+
+function imagemDoProduto(produto) {
+    return CAMINHO_IMAGEM[produto.nome] || '../Imagens/logo.jpg';
+}
+
+function escaparHtml(texto) {
+    return String(texto ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+}
 
 function normalizarTexto(texto) {
     return (texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -38,6 +75,111 @@ function configurarFiltroCategorias() {
     });
 }
 
+// Alternância entre visualização detalhada e resumida (só ícones/fotos)
+function configurarVisualizacao() {
+    document.querySelectorAll('.btn-visualizacao').forEach(botao => {
+        const ativa = botao.dataset.visualizacao === visualizacaoSelecionada;
+        botao.classList.toggle('ativo', ativa);
+        botao.setAttribute('aria-pressed', String(ativa));
+        botao.addEventListener('click', () => {
+            visualizacaoSelecionada = botao.dataset.visualizacao;
+            localStorage.setItem('leaftech-visualizacao-produtos', visualizacaoSelecionada);
+            document.querySelectorAll('.btn-visualizacao').forEach(b => {
+                const ehAtiva = b === botao;
+                b.classList.toggle('ativo', ehAtiva);
+                b.setAttribute('aria-pressed', String(ehAtiva));
+            });
+            // Se os produtos ainda estão carregando, só guarda a preferência:
+            // obterProdutos renderiza já no modo escolhido ao chegar.
+            if (todosProdutos.length > 0) aplicarFiltros();
+        });
+    });
+}
+
+function quantidadeModalValida() {
+    const input = document.getElementById('modal-quantidade');
+    const estoque = produtoModal?.estoque ?? 0;
+    let quantidade = parseInt(input.value, 10);
+    if (!Number.isFinite(quantidade) || quantidade < 1) quantidade = 1;
+    if (estoque > 0) quantidade = Math.min(quantidade, estoque);
+    input.value = quantidade;
+    return quantidade;
+}
+
+// Tela de descrição aberta ao selecionar um ícone na visualização resumida
+function abrirModalProduto(produto, origem) {
+    produtoModal = produto;
+    ultimoFocoAntesModal = origem || document.activeElement;
+    const estoque = produto.estoque ?? 0;
+
+    const imagem = document.getElementById('modal-produto-imagem');
+    imagem.src = imagemDoProduto(produto);
+    imagem.alt = `${produto.nome} fresco da Leaf Tech`;
+    document.getElementById('modal-produto-nome').textContent = produto.nome;
+    const categoria = document.getElementById('modal-produto-categoria');
+    categoria.textContent = produto.categoria || '';
+    categoria.hidden = !produto.categoria;
+    document.getElementById('modal-produto-descricao').textContent =
+        produto.descricao || 'Descrição não disponível.';
+    document.getElementById('modal-produto-preco').textContent =
+        `R$ ${(produto.preco ?? 0).toFixed(2)}`;
+    const seloEstoque = document.getElementById('modal-produto-estoque');
+    seloEstoque.textContent = estoque > 0 ? `Em estoque: ${estoque}` : 'Esgotado';
+    seloEstoque.classList.toggle('esgotado', estoque <= 0);
+
+    const input = document.getElementById('modal-quantidade');
+    input.value = 1;
+    input.max = Math.max(estoque, 1);
+    input.disabled = estoque <= 0;
+    document.getElementById('modal-diminuir').disabled = estoque <= 0;
+    document.getElementById('modal-aumentar').disabled = estoque <= 0;
+    const adicionar = document.getElementById('modal-adicionar');
+    adicionar.disabled = estoque <= 0;
+    adicionar.textContent = estoque > 0 ? 'Adicionar ao Carrinho' : 'Esgotado';
+
+    document.getElementById('produto-modal').hidden = false;
+    document.body.classList.add('modal-aberto');
+    document.querySelector('.produto-modal-fechar').focus();
+}
+
+function fecharModalProduto() {
+    document.getElementById('produto-modal').hidden = true;
+    document.body.classList.remove('modal-aberto');
+    produtoModal = null;
+    if (ultimoFocoAntesModal?.focus) ultimoFocoAntesModal.focus();
+}
+
+function configurarModalProduto() {
+    document.querySelectorAll('[data-fechar-modal]').forEach(el =>
+        el.addEventListener('click', fecharModalProduto));
+    document.addEventListener('keydown', evento => {
+        if (evento.key === 'Escape' && !document.getElementById('produto-modal').hidden) {
+            fecharModalProduto();
+        }
+    });
+    document.getElementById('modal-diminuir').addEventListener('click', () => {
+        const input = document.getElementById('modal-quantidade');
+        input.value = Math.max(1, (parseInt(input.value, 10) || 1) - 1);
+    });
+    document.getElementById('modal-aumentar').addEventListener('click', () => {
+        const input = document.getElementById('modal-quantidade');
+        const estoque = produtoModal?.estoque ?? 0;
+        input.value = Math.min(estoque || 1, (parseInt(input.value, 10) || 1) + 1);
+    });
+    document.getElementById('modal-quantidade').addEventListener('change', quantidadeModalValida);
+    document.getElementById('modal-adicionar').addEventListener('click', () => {
+        if (!produtoModal || (produtoModal.estoque ?? 0) <= 0) return;
+        adicionarAoCarrinho({
+            id: produtoModal._id,
+            nome: produtoModal.nome,
+            preco: produtoModal.preco,
+            quantidade: quantidadeModalValida(),
+            estoque: produtoModal.estoque
+        });
+        fecharModalProduto();
+    });
+}
+
 // Função para exibir os produtos na página
 function exibirProdutos(produtos) {
     const produtosLista = document.getElementById('produtos-lista');
@@ -49,9 +191,31 @@ function exibirProdutos(produtos) {
 
     // Limpa a lista antes de exibir os produtos
     produtosLista.innerHTML = '';
+    produtosLista.classList.toggle('modo-resumido', visualizacaoSelecionada === 'resumida');
 
     if (produtos.length === 0) {
-        produtosLista.innerHTML = '<p>Nenhum produto encontrado para essa busca.</p>';
+        produtosLista.innerHTML = '<p class="produtos-vazio">Nenhum produto encontrado para essa busca.</p>';
+        return;
+    }
+
+    // Visualização resumida: só ícone/foto (com o nome embaixo para identificar);
+    // selecionar abre a tela de descrição com quantidade e carrinho.
+    if (visualizacaoSelecionada === 'resumida') {
+        produtos.forEach(produto => {
+            const icone = document.createElement('button');
+            icone.type = 'button';
+            icone.classList.add('produto-icone');
+            icone.setAttribute('aria-label', `Ver descrição de ${produto.nome}`);
+            icone.innerHTML = `
+                <span class="produto-icone-foto">
+                    <img src="${imagemDoProduto(produto)}" alt="" loading="lazy" width="512" height="512" />
+                    ${(produto.estoque ?? 0) > 0 ? '' : '<span class="produto-icone-esgotado">Esgotado</span>'}
+                </span>
+                <span class="produto-icone-nome">${escaparHtml(produto.nome)}</span>
+            `;
+            icone.addEventListener('click', () => abrirModalProduto(produto, icone));
+            produtosLista.appendChild(icone);
+        });
         return;
     }
 
@@ -59,33 +223,7 @@ function exibirProdutos(produtos) {
     produtos.forEach(produto => {
         const produtoItem = document.createElement('div');
         produtoItem.classList.add('product-item');
-
-        // Definir caminho da imagem diretamente no código
-        const caminhoImagem = {
-            "Banana": "../Imagens/banana.png",
-            "Maçã": "../Imagens/maça.png",
-            "Manjericão": "../Imagens/manjericao.png",
-            "Hortelã": "../Imagens/hortela.png",
-            "Batata": "../Imagens/batata.png",
-            "Tomate": "../Imagens/tomate.png",
-            "Alface": "../Imagens/alface.png",
-            "Cenoura": "../Imagens/cenoura.png",
-            "Laranja": "../Imagens/laranja.png",
-            "Limão": "../Imagens/limao.png",
-            "Abacaxi": "../Imagens/abacaxi.png",
-            "Morango": "../Imagens/morango.png",
-            "Cebola": "../Imagens/cebola.png",
-            "Pimentão": "../Imagens/pimentao.png",
-            "Couve": "../Imagens/couve.png",
-            "Salsinha": "../Imagens/salsinha.png",
-            "Alecrim": "../Imagens/alecrim.png",
-            "Coentro": "../Imagens/coentro.png",
-            "Cebolinha": "../Imagens/cebolinha.png",
-            "Louro": "../Imagens/louro.png"
-        };
-
-        // Usando o nome do produto para buscar o caminho da imagem
-        const imagemProduto = caminhoImagem[produto.nome] || '../Imagens/logo.jpg';  // imagem padrão se o nome não corresponder
+        const imagemProduto = imagemDoProduto(produto);
 
         produtoItem.innerHTML = `
             <div class="product-image">
@@ -208,4 +346,8 @@ async function obterProdutos() {
 }
 
 // Executa a função assim que a página for carregada
-document.addEventListener('DOMContentLoaded', obterProdutos);
+document.addEventListener('DOMContentLoaded', () => {
+    configurarVisualizacao();
+    configurarModalProduto();
+    obterProdutos();
+});
