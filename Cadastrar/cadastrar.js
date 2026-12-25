@@ -15,6 +15,13 @@ async function cadastrarCliente(event) {
     const numero = document.getElementById('number').value;
     const bairro = document.getElementById('bairro').value;
     const cidade = document.getElementById('cidade').value;
+    const tipoDocumento = document.getElementById('tipoDocumento').value;
+    const inscricaoEstadual = document.getElementById('inscricaoEstadual').value;
+    const rg = document.getElementById('rg').value;
+    const complemento = document.getElementById('complemento').value;
+    const estado = document.getElementById('estado').value;
+    const cep = document.getElementById('cep').value;
+    const numeroDocumento = document.getElementById('numeroDocumento').value;
 
     // Validações das máscaras antes de enviar
     if (telefone.replace(/\D/g, '').length < 10) {
@@ -23,6 +30,14 @@ async function cadastrarCliente(event) {
     }
     if (senha.length < 6) {
         alert('A senha precisa ter pelo menos 6 caracteres.');
+        return;
+    }
+    if (!LeafDocumento.documentoValido(tipoDocumento, numeroDocumento)) {
+        alert('Informe um ' + tipoDocumento + ' válido.');
+        return;
+    }
+    if (cep.replace(/\D/g, '').length !== 8) {
+        alert('Informe um CEP válido, ex.: 01310-100.');
         return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim().toLowerCase())) {
@@ -39,7 +54,12 @@ async function cadastrarCliente(event) {
         rua,
         numero,
         bairro,
-        cidade
+        cidade,
+        tipo_documento: tipoDocumento,
+        numero_documento: LeafDocumento.digitos(numeroDocumento),
+        inscricao_estadual: tipoDocumento === 'CNPJ' ? (inscricaoEstadual.trim() || 'ISENTO') : undefined,
+        rg: tipoDocumento === 'CPF' ? rg.trim() : undefined,
+        complemento, estado, cep: LeafDocumento.digitos(cep)
     };
 
     try {
@@ -147,4 +167,23 @@ campoNumero.addEventListener('input', () => {
 // E-mail sempre em minúsculas e sem espaços
 campoEmail.addEventListener('input', () => {
     campoEmail.value = campoEmail.value.trim().toLowerCase();
+});
+
+// Documento: somente CPF ou CNPJ, com máscara dinâmica
+LeafDocumento.ligarCampos(
+    document.getElementById('tipoDocumento'),
+    document.getElementById('numeroDocumento'));
+
+// IE aparece só para CNPJ; RG opcional só para CPF. Máscara de CEP.
+const campoTipoDoc = document.getElementById('tipoDocumento');
+function alternarIeRg() {
+    document.getElementById('inscricaoEstadual').hidden = campoTipoDoc.value !== 'CNPJ';
+    document.getElementById('rg').hidden = campoTipoDoc.value !== 'CPF';
+}
+campoTipoDoc.addEventListener('change', alternarIeRg);
+alternarIeRg();
+const campoCep = document.getElementById('cep');
+campoCep.addEventListener('input', () => {
+    const d = campoCep.value.replace(/\D/g, '').slice(0, 8);
+    campoCep.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
 });

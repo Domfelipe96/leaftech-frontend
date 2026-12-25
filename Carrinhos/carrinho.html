@@ -32,7 +32,38 @@
             <option value="pix">PIX</option>
         </select>
 
+        <section id="resumo-cadastro" aria-label="Dados do cadastro">
+            <h2>Dados do cadastro</h2>
+            <p id="resumo-dados">Carregando seus dados...</p>
+            <div id="completar-documento" hidden>
+                <p>Para emitir a nota do pedido, complete seu documento (somente CPF ou CNPJ):</p>
+                <select id="tipoDocumento" aria-label="Tipo de documento">
+                    <option value="CPF" selected>CPF</option>
+                    <option value="CNPJ">CNPJ</option>
+                </select>
+                <input type="text" id="numeroDocumento" placeholder="CPF: 000.000.000-00" inputmode="numeric" maxlength="14">
+                
+                <input type="text" id="inscricaoEstadual" placeholder="Inscrição Estadual (ou ISENTO)" hidden>
+                <input type="text" id="rg" placeholder="RG (opcional)" maxlength="20">
+                <input type="text" id="endRua" placeholder="Logradouro">
+                <input type="text" id="endNumero" placeholder="Número">
+                <input type="text" id="endComplemento" placeholder="Complemento (opcional)">
+                <input type="text" id="endBairro" placeholder="Bairro">
+                <input type="text" id="endCidade" placeholder="Cidade">
+                <select id="endEstado" aria-label="UF"><option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option><option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option><option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option></select>
+                <input type="text" id="endCep" placeholder="CEP: 00000-000" inputmode="numeric" maxlength="9">
+                <button type="button" id="salvar-documento">Salvar dados</button>
+            </div>
+        </section>
+
         <button id="finalizar-pedido">Finalizar Pedido</button>
+
+        <section id="pedido-confirmado" hidden>
+            <h2>Pedido finalizado com sucesso!</h2>
+            <p id="confirmacao-dados"></p>
+            <button type="button" id="baixar-danfe">Baixar DANFE fictícia (PDF)</button>
+            <button type="button" id="acompanhar-entrega">Acompanhar entrega</button>
+        </section>
 
         <div class="qr-container">
             <img src="../Imagens/qrcode-pix.png" alt="Código QR para PIX" />
@@ -47,7 +78,9 @@
     </footer>
 
     <script src="../config.js?v=2"></script>
-    <script src="carrinho.js?v=7"></script>
+    <script src="../documento.js?v=1"></script>
+    <script src="../danfe.js?v=1"></script>
+    <script src="carrinho.js?v=8"></script>
     <script src="../sessao.js?v=4"></script>
 </body>
 </html>

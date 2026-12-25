@@ -2,6 +2,37 @@
 // Os dados vêm de GET /meu-perfil com o token de sessão; o servidor
 // filtra os pedidos pelo cliente do token.
 (function () {
+
+function alternarIeRgLeaf() {
+    const tipo = document.getElementById('tipoDocumento').value;
+    document.getElementById('inscricaoEstadual').hidden = tipo !== 'CNPJ';
+    document.getElementById('rg').hidden = tipo !== 'CPF';
+}
+function preencherEnderecoLeaf(endereco) {
+    if (!endereco) return;
+    const mapa = { endRua: endereco.rua, endNumero: endereco.numero, endComplemento: endereco.complemento,
+        endBairro: endereco.bairro, endCidade: endereco.cidade, endCep: endereco.cep };
+    Object.keys(mapa).forEach(function (id) {
+        if (mapa[id]) document.getElementById(id).value = mapa[id];
+    });
+    if (endereco.estado) document.getElementById('endEstado').value = endereco.estado;
+}
+function dadosCompletarLeaf(tipo) {
+    return {
+        inscricao_estadual: tipo === 'CNPJ' ? (document.getElementById('inscricaoEstadual').value.trim() || 'ISENTO') : undefined,
+        rg: tipo === 'CPF' ? document.getElementById('rg').value.trim() : undefined,
+        endereco: {
+            rua: document.getElementById('endRua').value.trim(),
+            numero: document.getElementById('endNumero').value.trim(),
+            complemento: document.getElementById('endComplemento').value.trim(),
+            bairro: document.getElementById('endBairro').value.trim(),
+            cidade: document.getElementById('endCidade').value.trim(),
+            estado: document.getElementById('endEstado').value,
+            cep: document.getElementById('endCep').value.replace(/\D/g, ''),
+        },
+    };
+}
+
     function formatarPreco(valor) {
         return Number(valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
@@ -54,6 +85,12 @@
             document.getElementById('emailCliente').textContent = pessoais.email || '-';
             document.getElementById('telefoneCliente').textContent = pessoais.telefone || 'Não informado';
             document.getElementById('enderecoCliente').textContent = textoEndereco(cliente.endereco);
+            const documento = dados.documento;
+            document.getElementById('documentoCliente').textContent = documento
+                ? documento.tipo + ' ' + documento.numero : 'Não informado';
+            document.getElementById('completar-documento').hidden = Boolean(documento);
+            preencherEnderecoLeaf(cliente.endereco);
+            window.__leafPerfil = { cliente, documento };
 
             const aviso = document.getElementById('avisoPedidos');
             const lista = document.getElementById('listaPedidos');
@@ -95,8 +132,33 @@
                     progresso +
                     '<ul class="pedido-itens">' + itens + '</ul>' +
                     '<p class="pedido-total">Total: ' + formatarPreco(pedido.valor_total) + '</p>' +
+                    '<button type="button" class="baixar-danfe" data-pedido="' + pedido._id + '">Baixar DANFE fictícia (PDF)</button>' +
                     '</article>';
             }).join('');
+            lista.querySelectorAll('.baixar-danfe').forEach(function (botao) {
+                botao.addEventListener('click', function () {
+                    const pedido = pedidos.find(function (p) { return String(p._id) === botao.dataset.pedido; });
+                    const perfil = window.__leafPerfil || {};
+                    const cli = perfil.cliente || {};
+                    const pessoais = cli.dados_pessoais || {};
+                    LeafDanfe.baixar({
+                        venda_id: pedido._id,
+                        data: pedido.data,
+                        forma_pagamento: pedido.forma_pagamento,
+                        valor_total: pedido.valor_total,
+                        itens: pedido.itens,
+                        cliente: {
+                            nome: cli.nome || pessoais.nome,
+                            email: pessoais.email,
+                            telefone: pessoais.telefone,
+                            documento: perfil.documento,
+                            inscricao_estadual: pessoais.inscricao_estadual,
+                            rg: pessoais.rg,
+                            endereco: cli.endereco,
+                        },
+                    });
+                });
+            });
         } catch (error) {
             document.getElementById('descricaoPerfil').textContent =
                 'Não foi possível carregar seu perfil agora. Tente novamente em alguns segundos.';
@@ -105,5 +167,37 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', carregarPerfil);
+    async function salvarDocumento() {
+        const tipo = document.getElementById('tipoDocumento').value;
+        const numero = document.getElementById('numeroDocumento').value;
+        if (!LeafDocumento.documentoValido(tipo, numero)) {
+            alert('Informe um ' + tipo + ' válido.');
+            return;
+        }
+        const response = await fetch(API_BASE_URL + '/meu-documento', {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + localStorage.getItem('tokenSessao'),
+            },
+            body: JSON.stringify({ tipo_documento: tipo, numero_documento: LeafDocumento.digitos(numero), ...dadosCompletarLeaf(tipo) }),
+        });
+        const resultado = await response.json().catch(function () { return {}; });
+        if (!response.ok) {
+            alert(resultado.message || 'Não foi possível salvar o documento.');
+            return;
+        }
+        alert('Documento salvo no seu cadastro!');
+        carregarPerfil();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        LeafDocumento.ligarCampos(
+            document.getElementById('tipoDocumento'),
+            document.getElementById('numeroDocumento'));
+        document.getElementById('tipoDocumento').addEventListener('change', alternarIeRgLeaf);
+        alternarIeRgLeaf();
+        document.getElementById('salvar-documento').addEventListener('click', salvarDocumento);
+        carregarPerfil();
+    });
 })();

@@ -266,3 +266,14 @@ footer {
     display: inline-flex;
     align-items: center;
 }
+
+/* Documento CPF/CNPJ e DANFE fictícia */
+#resumo-cadastro, #pedido-confirmado, #completar-documento { margin: 20px 0; }
+#completar-documento select, #completar-documento input {
+    width: 100%; padding: 12px; margin-top: 10px; font-size: 16px;
+    border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;
+}
+#completar-documento button, #baixar-danfe, #acompanhar-entrega, .baixar-danfe {
+    margin-top: 12px; padding: 12px 18px; font-size: 16px; border: none;
+    border-radius: 5px; background-color: #00aeff; color: #fff; cursor: pointer;
+}

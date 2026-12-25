@@ -177,3 +177,14 @@ footer {
 .pedido-etapas { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 12px; }
 .pedido-etapas li { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #eee; color: #777; }
 .pedido-etapas li.feita { background: #00aeff; color: #fff; font-weight: bold; }
+
+/* Documento CPF/CNPJ e DANFE fictícia */
+#resumo-cadastro, #pedido-confirmado, #completar-documento { margin: 20px 0; }
+#completar-documento select, #completar-documento input {
+    width: 100%; padding: 12px; margin-top: 10px; font-size: 16px;
+    border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;
+}
+#completar-documento button, #baixar-danfe, #acompanhar-entrega, .baixar-danfe {
+    margin-top: 12px; padding: 12px 18px; font-size: 16px; border: none;
+    border-radius: 5px; background-color: #00aeff; color: #fff; cursor: pointer;
+}

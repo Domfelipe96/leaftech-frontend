@@ -84,7 +84,7 @@ p {
     margin-bottom: 25px; /* Adicionando espaçamento entre as linhas */
 }
 
-.form-row input {
+.form-row input, .form-row select {
     flex: 1 1 220px; /* Dois campos por linha no desktop, um por linha no celular */
     min-width: 0;
     padding: 15px; /* Aumentando o padding para aumentar o tamanho dos campos */
