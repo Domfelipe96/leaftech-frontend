@@ -35,21 +35,9 @@ nav ul {
     row-gap: 6px;
 }
 
-/* Gráficos fluidos em vez de 500px fixos */
-.charts-container {
-    flex-wrap: wrap;
-    width: 100%;
-}
-
-.chart {
-    width: min(500px, 100%);
-    height: auto;
-    aspect-ratio: 1 / 1;
-}
 
 /* Containers principais ocupam a largura útil sem estourar */
 .login-container,
-.dashboard,
 main,
 section,
 form {
@@ -60,10 +48,6 @@ form {
     width: calc(100% - 32px);
 }
 
-.dashboard {
-    flex-wrap: wrap;
-    gap: 16px;
-}
 
 /* Tabelas rolam na horizontal no celular */
 table {
@@ -73,11 +57,6 @@ table {
 }
 
 @media (max-width: 768px) {
-    .dashboard {
-        flex-direction: column;
-        margin: 12px;
-        padding: 16px;
-    }
 
     .login-container {
         margin: 24px auto;
@@ -104,16 +83,11 @@ table {
 }
 
 @media (min-width: 1024px) {
-    .dashboard,
-    .login-container {
+        .login-container {
         margin-left: auto;
         margin-right: auto;
     }
 
-    .dashboard {
-        max-width: 1200px;
-        width: calc(100% - 40px);
-    }
 }
 
 /* Itens de produto cabem na tela do celular, botão incluído */
@@ -152,8 +126,7 @@ table {
 .carrinho,
 .detalhes-produtos,
 .produtos-list,
-.login-container,
-.dashboard {
+.login-container {
     margin-left: auto;
     margin-right: auto;
 }
@@ -170,9 +143,6 @@ table {
 .produtos-list {
     width: min(1200px, calc(100% - 32px));
 }
-.dashboard {
-    width: min(1200px, calc(100% - 32px));
-}
 .login-container {
     width: min(400px, calc(100% - 32px));
 }
@@ -180,21 +150,7 @@ table {
 .login-container button {
     width: 100%;
 }
-.hero {
-    text-align: center;
-    width: min(1200px, calc(100% - 32px));
-    margin-left: auto;
-    margin-right: auto;
-}
 
-/* Vendas (dashboard): conteúdo centralizado com teto de largura */
-.dashboard-main {
-    width: min(1200px, calc(100% - 32px));
-    margin: 24px auto;
-}
-.dashboard-main section {
-    margin-bottom: 24px;
-}
 
 /* Itens de carrinho e de detalhes quebram em vez de espremer */
 .cart-item,
@@ -244,10 +200,6 @@ table {
         margin-top: 24px;
         margin-bottom: 24px;
         text-align: center;
-    }
-    .dashboard {
-        margin: 12px auto;
-        padding: 16px;
     }
     .delivery-status {
         padding: 24px 16px;
@@ -427,8 +379,6 @@ table { display: table; }
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
-    .dashboard-main section { padding: 14px; }
-    .dashboard-main { width: calc(100% - 24px); }
 }
 table th, table td { overflow-wrap: anywhere; }
 

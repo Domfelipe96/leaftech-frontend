@@ -174,23 +174,7 @@ async function finalizeOrder() {
         return;
     }
 
-    // Após o registro, salva informações locais (opcional)
-    const totalOrderValue = carrinho.reduce((acc, item) => acc + parseFloat(item.preco) * (item.quantidade || 1), 0);
-    const purchaseData = {
-        items: carrinho,
-        paymentMethod,
-        date: new Date()
-    };
-
-    let allSales = JSON.parse(localStorage.getItem('todasVendas')) || [];
-    allSales.push(purchaseData);
-
-    localStorage.setItem('todasVendas', JSON.stringify(allSales));
-
-    let totalRevenue = JSON.parse(localStorage.getItem('totalRevenue')) || 0;
-    totalRevenue += totalOrderValue;
-    localStorage.setItem('totalRevenue', JSON.stringify(totalRevenue));
-
+    // Pedido registrado no servidor; nenhuma cópia local de vendas.
     localStorage.removeItem('carrinho');
 
     alert('Pedido finalizado com sucesso!');

@@ -1,20 +1,13 @@
-// Sessão, perfil e menu principal consistente.
-// Cliente logado: Início é o Meu Perfil (sem passar pelo index/login,
-// que redirecionava e gerava vai-e-volta com Produtos).
-// Gestor: Início é o Dashboard (index) e Vendas aparece no menu.
-// Deslogado: Início é a tela de login.
+// Sessão e menu principal consistente.
+// Site público é só loja de cliente: cliente logado tem Início no
+// Meu Perfil; deslogado, Início é a tela de login. Não há área de
+// gestão neste site, para nenhuma conta.
 (function () {
     var CHAVES_SESSAO = ['isLoggedIn', 'idCliente', 'nomeCliente', 'clienteEndereco', 'perfilCliente', 'tokenSessao'];
-    var PASTAS = ['Produtos', 'Carrinhos', 'Perfil', 'Dashboard', 'Delivery', 'Detalhes', 'Cadastrar', 'RecuperarSenha'];
+    var PASTAS = ['Produtos', 'Carrinhos', 'Perfil', 'Delivery', 'Detalhes', 'Cadastrar', 'RecuperarSenha'];
 
-    function perfil() {
-        return localStorage.getItem('perfilCliente') || 'cliente';
-    }
     function logado() {
         return localStorage.getItem('isLoggedIn') === 'true' && !!localStorage.getItem('tokenSessao');
-    }
-    function ehGestor() {
-        return logado() && perfil() === 'gestor';
     }
     function prefixo() {
         var caminho = window.location.pathname;
@@ -27,31 +20,20 @@
         CHAVES_SESSAO.forEach(function (chave) { localStorage.removeItem(chave); });
         window.location.href = prefixo() + 'index.html';
     }
-    window.LeafTechSessao = { perfil: perfil, ehGestor: ehGestor, logado: logado, sair: sair };
+    window.LeafTechSessao = { logado: logado, sair: sair };
+
+    // Apaga resíduos locais da antiga área de gestão e rebaixa
+    // qualquer sessão antiga para cliente neste site.
+    ['todasVendas', 'totalRevenue'].forEach(function (chave) { localStorage.removeItem(chave); });
+    if (logado()) localStorage.setItem('perfilCliente', 'cliente');
 
     function itensMenu() {
         var base = prefixo();
-        var itens;
-        if (ehGestor()) {
-            itens = [
-                { rotulo: 'Início', href: base + 'index.html' },
-                { rotulo: 'Produtos', href: base + 'Produtos/produtos.html' },
-                { rotulo: 'Carrinho', href: base + 'Carrinhos/carrinho.html' },
-                { rotulo: 'Vendas', href: base + 'Dashboard/dashboard.html' },
-            ];
-        } else if (logado()) {
-            itens = [
-                { rotulo: 'Início', href: base + 'Perfil/perfil.html' },
-                { rotulo: 'Produtos', href: base + 'Produtos/produtos.html' },
-                { rotulo: 'Carrinho', href: base + 'Carrinhos/carrinho.html' },
-            ];
-        } else {
-            itens = [
-                { rotulo: 'Início', href: base + 'index.html' },
-                { rotulo: 'Produtos', href: base + 'Produtos/produtos.html' },
-                { rotulo: 'Carrinho', href: base + 'Carrinhos/carrinho.html' },
-            ];
-        }
+        var itens = [
+            { rotulo: 'Início', href: base + (logado() ? 'Perfil/perfil.html' : 'index.html') },
+            { rotulo: 'Produtos', href: base + 'Produtos/produtos.html' },
+            { rotulo: 'Carrinho', href: base + 'Carrinhos/carrinho.html' },
+        ];
         if (logado()) itens.push({ rotulo: 'Sair', href: '#', sair: true });
         return itens;
     }
@@ -82,7 +64,7 @@
         // Delivery usa botões soltos em vez de lista de menu.
         var homeBtn = document.getElementById('home-btn');
         if (homeBtn) {
-            homeBtn.href = prefixo() + (logado() && !ehGestor() ? 'Perfil/perfil.html' : 'index.html');
+            homeBtn.href = prefixo() + (logado() ? 'Perfil/perfil.html' : 'index.html');
         }
         var logoutBtn = document.getElementById('logout-btn');
         if (logoutBtn) {
@@ -92,10 +74,5 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
-        montarMenu();
-        if (!ehGestor() && window.location.pathname.includes('/Dashboard/')) {
-            window.location.href = '../Produtos/produtos.html';
-        }
-    });
+    document.addEventListener('DOMContentLoaded', montarMenu);
 })();

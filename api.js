@@ -23,24 +23,6 @@ async function obterMensagem() {
 }
 
 
-  async function criarProduto(dadosProduto) {
-    try {
-      const response = await fetch(`${API_BASE_URL}/produtos`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(dadosProduto),
-      });
-  
-      if (!response.ok) throw new Error(`Erro: ${response.status}`);
-      const data = await response.json();
-      console.log('Produto criado:', data);
-      return data;
-    } catch (error) {
-      console.error('Erro ao criar produto:', error);
-    }
-  }
   
   //*Obter todos produtos
   async function obterProdutos() {
@@ -113,7 +95,7 @@ async function obterMensagem() {
     }
   }
 
-//Vendas
+//Vendas (só registrar compra; listar vendas não é função do site público)
 
   //*Criar venda
   async function criarVenda(dadosVenda) {
@@ -135,31 +117,7 @@ async function obterMensagem() {
     }
   }
 
-  //*Obter todas as vendas
-  async function obterVendas() {
-    try {
-      const response = await fetch(`${API_BASE_URL}/vendas`, { method: 'GET' });
-      if (!response.ok) throw new Error(`Erro: ${response.status}`);
-      const data = await response.json();
-      console.log('Vendas:', data);
-      return data;
-    } catch (error) {
-      console.error('Erro ao obter vendas:', error);
-    }
-  }
 
-  //*Obter venda por ID
-  async function obterVendaPorId(vendaId) {
-    try {
-      const response = await fetch(`${API_BASE_URL}/vendas/${vendaId}`, { method: 'GET' });
-      if (!response.ok) throw new Error(`Erro: ${response.status}`);
-      const data = await response.json();
-      console.log('Venda encontrada:', data);
-      return data;
-    } catch (error) {
-      console.error('Erro ao obter venda:', error);
-    }
-  }
 
   
   

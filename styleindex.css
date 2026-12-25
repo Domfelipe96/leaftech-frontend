@@ -53,38 +53,6 @@ nav ul li a:hover {
     text-decoration: underline;
 }
 
-/* Estilo do dashboard */
-.dashboard {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 20px;
-    margin: 20px;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-/* Estilo dos gráficos */
-.charts-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
-    gap: 20px;
-}
-
-.chart {
-    width: 500px;
-    height: 500px;
-}
-
-.summary-title {
-    text-align: center;
-    margin: 20px 0;
-    font-size: 24px;
-    color: #333;
-}
-
 /* Estilo do formulário de login */
 .login-container {
     background-color: #fff;

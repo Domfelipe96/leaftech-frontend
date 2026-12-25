@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /Dashboard/
 Disallow: /Perfil/
 Disallow: /Carrinhos/
 Disallow: /Delivery/

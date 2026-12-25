@@ -2,6 +2,8 @@
 // 1) Sintaxe de todos os arquivos .js do projeto (node --check).
 // 2) Referências locais dos HTML/CSS (href/src/url) apontam para arquivos que existem.
 // 3) sitemap.xml e robots.txt presentes.
+// 4) Site público é só loja de cliente: nenhuma área de gestão
+//    (página, link, script ou estilo) pode voltar para cá.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -55,6 +57,16 @@ for (const arquivo of arquivos.filter((a) => a.endsWith('.html') || a.endsWith('
       erros.push(`${arquivo.slice(raiz.length + 1)} referencia "${ref}", que não existe.`);
     }
   }
+}
+
+for (const arquivo of arquivos.filter((a) => /\.(html|js|css)$/.test(a))) {
+  const texto = readFileSync(arquivo, 'utf8');
+  if (/dashboard|gestor/i.test(texto)) {
+    erros.push(`${arquivo.slice(raiz.length + 1)} menciona área de gestão; ela não existe no site público.`);
+  }
+}
+if (existsSync(join(raiz, 'Dashboard'))) {
+  erros.push('Pasta Dashboard/ presente; a gestão não fica no site público.');
 }
 
 for (const obrigatorio of ['index.html', 'sitemap.xml', 'robots.txt']) {

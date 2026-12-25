@@ -10,34 +10,11 @@
     <!-- Adicionando o ícone na barra do navegador -->
     <link rel="icon" href="./Imagens/logo.jpg" type="image/x-icon">
 
-    <link rel="stylesheet" href="styleindex.css?v=3">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="./chart.js?v=6"></script>
+    <link rel="stylesheet" href="styleindex.css?v=4">
     <script src="config.js?v=2"></script>
-    <script src="scriptindex.js?v=7" defer></script>
+    <script src="scriptindex.js?v=8" defer></script>
     <script src="senha-visivel.js?v=1" defer></script>
     <style>
-        /* Estilo dos containers de gráfico */
-        .charts-container {
-            display: flex;
-            justify-content: center;
-            margin-top: 10px;
-            gap: 20px;
-        }
-
-        .chart {
-            width: 500px;
-            height: 500px;
-        }
-
-        /* Estilo do título de resumo */
-        .summary-title {
-            text-align: center;
-            margin: 20px 0;
-            font-size: 24px;
-            color: #333;
-        }
-
         /* Estilo das opções de login */
         .login-options {
             margin-top: 15px;
@@ -52,16 +29,6 @@
 
         .login-options a:hover {
             text-decoration: underline;
-        }
-
-        /* Estilo do dashboard */
-        .dashboard {
-            display: none;
-        }
-
-        .hero {
-            text-align: center;
-            margin-top: 30px;
         }
 
         /* Estilo do login */
@@ -124,7 +91,7 @@
             border-radius: 8px;
         }
     </style>
-    <link rel="stylesheet" href="./responsivo.css?v=9">
+    <link rel="stylesheet" href="./responsivo.css?v=10">
     <script src="analytics.js?v=2" defer></script>
 </head>
 
@@ -153,41 +120,10 @@
         </div>
     </div>
 
-    <!-- Restante do conteúdo da página -->
-    <header class="header">
-        <div class="logo">Leaf Tech - Dashboard</div>
-        <nav>
-            <ul>
-                <li><a href="#" id="inicioBtn">Início</a></li>
-                <li><a href="./Produtos/produtos.html">Produtos</a></li>
-                <li><a href="./Carrinhos/carrinho.html">Carrinho</a></li>
-                <li><a href="./Dashboard/dashboard.html">Vendas</a></li>
-                <li><button id="logoutBtn" class="logout-button">Sair</button></li>
-            </ul>
-        </nav>
-    </header>
-
-    <section class="hero">
-        <h1>Dashboard:</h1>
-    </section>
-
-    <section class="dashboard">
-        <div class="charts-container">
-            <div id="sales-summary">
-                <h2>Vendas por Item:</h2>
-                <canvas class="chart" id="salesChart"></canvas>
-            </div>
-            <div id="revenue-summary">
-                <h2>Vendas por Forma de Pagamento:</h2>
-                <canvas class="chart" id="revenueChart"></canvas>
-            </div>
-        </div>
-    </section>
-
     <footer>
         <p>&copy; 2024 Leaf Tech. Todos os direitos reservados.</p>
     </footer>
-    <script src="sessao.js?v=3"></script>
+    <script src="sessao.js?v=4"></script>
 </body>
 
 </html>

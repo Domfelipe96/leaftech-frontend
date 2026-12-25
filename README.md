@@ -1,5 +1,11 @@
 # leaftech-frontend
-Projeto frontend para a criação de um site de fazenda urbana
+Projeto frontend para a criação de um site de fazenda urbana.
+
+Site público é só loja de cliente (catálogo, carrinho, cadastro, login,
+Meu Perfil, entrega e recuperação de senha). Não há área de gestão
+neste site, para nenhuma conta: a gestão da loja vive só no espaço
+Leaf Tech. O CI (`scripts/verificar.mjs`) falha se qualquer página,
+script ou estilo voltar a mencionar área de gestão.
 
 ## CI e fluxo de trabalho
 
