@@ -330,3 +330,7 @@ body .carrinho .quantity-controls button{width:32px;height:32px;border-radius:50
 body .carrinho .quantity-controls button:hover:not(:disabled){background:yellow;color:#04344d}
 body .carrinho .remover-item{background:none;color:#b3261e;width:auto}
 body .carrinho .remover-item:hover{background:none;color:#b3261e;text-decoration:underline}
+body .carrinho-grade #cart-items .cart-item{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;text-align:left}
+body .carrinho .quantity-controls button{border:0;min-height:32px;flex:0 0 auto}
+body .carrinho #finalizar-pedido:hover,body .carrinho #salvar-documento:hover,body .carrinho #baixar-danfe:hover,body .carrinho #acompanhar-entrega:hover{background:yellow;color:#04344d}
+body .carrinho .continuar-comprando:hover{background:yellow;color:#04344d}
