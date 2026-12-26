@@ -110,10 +110,9 @@ function dadosCompletarLeaf(tipo) {
             lista.innerHTML = pedidos.map(function (pedido) {
                 const status = pedido.status || 'recebido';
                 const indice = etapas.indexOf(status);
-                const progresso = status === 'cancelado'
-                    ? '<p class="pedido-status cancelado">✕ ' + rotulosStatus[status] + '</p>'
-                    : '<p class="pedido-status">● ' + (rotulosStatus[status] || status) + '</p>' +
-                      '<ol class="pedido-etapas">' + etapas.map(function (etapa, i) {
+                const seloStatus = '<span class="pedido-selo' + (status === 'cancelado' ? ' cancelado' : '') + '">' + (rotulosStatus[status] || status) + '</span>';
+                const progresso = status === 'cancelado' ? ''
+                    : '<ol class="pedido-etapas">' + etapas.map(function (etapa, i) {
                           return '<li class="' + (i <= indice ? 'feita' : '') + '">' + rotulosStatus[etapa] + '</li>';
                       }).join('') + '</ol>';
                 const data = pedido.data
@@ -127,11 +126,11 @@ function dadosCompletarLeaf(tipo) {
                     return '<li>' + nomeItem.outerHTML + precoItem.outerHTML + '</li>';
                 }).join('');
                 return '<article class="pedido">' +
-                    '<div class="pedido-cabecalho"><strong>' + data + '</strong>' +
-                    '<span>Pagamento: ' + (pedido.forma_pagamento || 'Não informado') + '</span></div>' +
-                    progresso +
+                    '<div class="pedido-cabecalho"><span class="pedido-data">' + data + seloStatus + '</span>' +
+                    '<span class="pedido-total">' + formatarPreco(pedido.valor_total) + '</span></div>' +
                     '<ul class="pedido-itens">' + itens + '</ul>' +
-                    '<p class="pedido-total">Total: ' + formatarPreco(pedido.valor_total) + '</p>' +
+                    '<p class="pedido-pagamento">Pagamento: ' + (pedido.forma_pagamento || 'Não informado') + '</p>' +
+                    progresso +
                     '<button type="button" class="baixar-danfe" data-pedido="' + pedido._id + '">Baixar DANFE fictícia (PDF)</button>' +
                     '</article>';
             }).join('');
@@ -191,7 +190,32 @@ function dadosCompletarLeaf(tipo) {
         carregarPerfil();
     }
 
+    function renderizarCarrinhoPerfil() {
+        const caixa = document.getElementById('resumoCarrinhoPerfil');
+        if (!caixa) return;
+        let carrinho = [];
+        try { carrinho = JSON.parse(localStorage.getItem('carrinho')) || []; } catch (e) {}
+        if (!carrinho.length) {
+            caixa.innerHTML = '<p class="texto-suave">Seu carrinho está vazio.</p>';
+            return;
+        }
+        let total = 0, unidades = 0;
+        const linhas = carrinho.map(function (item) {
+            const qtd = item.quantidade || 1;
+            total += Number(item.preco || 0) * qtd;
+            unidades += qtd;
+            const nome = document.createElement('span');
+            nome.textContent = qtd + ' × ' + item.nome;
+            return '<div class="linha-carrinho-perfil">' + nome.outerHTML +
+                '<strong>' + formatarPreco(Number(item.preco || 0) * qtd) + '</strong></div>';
+        }).join('');
+        caixa.innerHTML = linhas +
+            '<div class="rodape-carrinho-perfil"><span>' + unidades + ' unidade(s)</span>' +
+            '<strong>' + formatarPreco(total) + '</strong></div>';
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
+        renderizarCarrinhoPerfil();
         LeafDocumento.ligarCampos(
             document.getElementById('tipoDocumento'),
             document.getElementById('numeroDocumento'));

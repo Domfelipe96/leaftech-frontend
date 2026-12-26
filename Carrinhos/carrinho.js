@@ -40,6 +40,7 @@ function updateItemQuantity(index, quantityChange) {
 
     // Atualiza a quantidade do item, garantindo que não seja menor que 1
     item.quantidade = Math.max(1, item.quantidade + quantityChange);
+    if (item.estoque) item.quantidade = Math.min(item.quantidade, item.estoque);
 
     // Atualiza o carrinho no localStorage
     localStorage.setItem('carrinho', JSON.stringify(carrinho));
@@ -77,8 +78,8 @@ function showCartItems() {
     cartItemsDiv.innerHTML = '';
 
     if (carrinho.length === 0) {
-        cartItemsDiv.innerHTML = "<p>O carrinho está vazio.</p>";
-        cartTotalDiv.innerHTML = "";
+        cartItemsDiv.innerHTML = '<div class="carrinho-vazio"><p>O carrinho está vazio.</p><a class="continuar-comprando" href="../Produtos/produtos.html">Ver produtos</a></div>';
+        cartTotalDiv.innerHTML = '<div class="resumo-linha"><span>Itens</span><strong>0 unidade(s)</strong></div><div class="resumo-linha resumo-total"><span>Total</span><strong>R$ 0,00</strong></div>';
         return;
     }
 
@@ -120,22 +121,17 @@ function showCartItems() {
         const itemDiv = document.createElement('div');
         itemDiv.classList.add('cart-item');
         itemDiv.innerHTML = `
-            <div class="cart-item-topo">
-                <div class="product-image">
-                    <img src="${imagemProduto}" alt="${item.nome}" />
-                </div>
-                <div class="cart-item-info">
-                    <h3>${item.nome}</h3>
-                    <p>R$ ${preco.toFixed(2)} x ${quantidade} = R$ ${(preco * quantidade).toFixed(2)}</p>
-                </div>
-            </div>
-            <div class="cart-item-acoes">
-                <div class="quantity-controls">
-                    <button onclick="updateItemQuantity(${index}, -1)" aria-label="Diminuir quantidade">-</button>
-                    <span class="quantidade-atual">${quantidade}</span>
-                    <button onclick="updateItemQuantity(${index}, 1)" aria-label="Aumentar quantidade">+</button>
-                </div>
+            <img class="cart-item-foto" src="${imagemProduto}" alt="" />
+            <div class="cart-item-info">
+                <h3>${item.nome}</h3>
+                <p>R$ ${preco.toFixed(2).replace('.', ',')} × ${quantidade} = <strong>R$ ${(preco * quantidade).toFixed(2).replace('.', ',')}</strong></p>
+                ${item.estoque && quantidade >= item.estoque ? `<p class="cart-estoque-aviso">Só restam ${item.estoque} em estoque.</p>` : ''}
                 <button class="remover-item" onclick="removeItem(${index})">Remover</button>
+            </div>
+            <div class="quantity-controls">
+                <button onclick="updateItemQuantity(${index}, -1)" aria-label="Diminuir quantidade de ${item.nome}">−</button>
+                <span class="quantidade-atual">${quantidade}</span>
+                <button onclick="updateItemQuantity(${index}, 1)" aria-label="Aumentar quantidade de ${item.nome}" ${item.estoque && quantidade >= item.estoque ? 'disabled' : ''}>+</button>
             </div>
         `;
         cartItemsDiv.appendChild(itemDiv);
@@ -143,7 +139,11 @@ function showCartItems() {
     });
 
     // Exibe o total do carrinho
-    cartTotalDiv.innerHTML = `<h3>Total: R$ ${total.toFixed(2)}</h3>`;
+    const unidades = carrinho.reduce((soma, item) => soma + (item.quantidade || 1), 0);
+    cartTotalDiv.innerHTML = `<div class="resumo-linha"><span>Itens</span><strong>${unidades} unidade(s)</strong></div><div class="resumo-linha resumo-total"><span>Total</span><strong>R$ ${total.toFixed(2).replace('.', ',')}</strong></div>`;
+    document.querySelectorAll('header a').forEach(a => {
+        if (a.href.includes('carrinho.html')) a.textContent = unidades > 0 ? `Carrinho (${unidades})` : 'Carrinho';
+    });
 }
 
 function removeItem(index) {
@@ -313,6 +313,23 @@ document.addEventListener('DOMContentLoaded', () => {
         carregarResumoCadastro();
         document.getElementById('salvar-documento').addEventListener('click', salvarDocumento);
         document.getElementById('finalizar-pedido').addEventListener('click', finalizeOrder);
+        document.getElementById('esvaziar-carrinho').addEventListener('click', () => {
+            document.getElementById('confirmar-esvaziar').hidden = false;
+            document.getElementById('esvaziar-carrinho').hidden = true;
+        });
+        document.getElementById('manter-carrinho').addEventListener('click', () => {
+            document.getElementById('confirmar-esvaziar').hidden = true;
+            document.getElementById('esvaziar-carrinho').hidden = false;
+        });
+        document.getElementById('esvaziar-mesmo').addEventListener('click', () => {
+            localStorage.removeItem('carrinho');
+            document.getElementById('confirmar-esvaziar').hidden = true;
+            document.getElementById('esvaziar-carrinho').hidden = false;
+            showCartItems();
+            document.querySelectorAll('header a').forEach(a => {
+                if (a.href.includes('carrinho.html')) a.textContent = 'Carrinho';
+            });
+        });
         document.getElementById('baixar-danfe').addEventListener('click', () => {
             if (ultimaDanfe) LeafDanfe.baixar(ultimaDanfe);
         });

@@ -27,12 +27,19 @@
     ['todasVendas', 'totalRevenue'].forEach(function (chave) { localStorage.removeItem(chave); });
     if (logado()) localStorage.setItem('perfilCliente', 'cliente');
 
+    function rotuloCarrinho() {
+        try {
+            var carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            var unidades = carrinho.reduce(function (soma, item) { return soma + (item.quantidade || 1); }, 0);
+            return unidades > 0 ? 'Carrinho (' + unidades + ')' : 'Carrinho';
+        } catch (e) { return 'Carrinho'; }
+    }
     function itensMenu() {
         var base = prefixo();
         var itens = [
             { rotulo: 'Início', href: base + (logado() ? 'Perfil/perfil.html' : 'index.html') },
             { rotulo: 'Produtos', href: base + 'Produtos/produtos.html' },
-            { rotulo: 'Carrinho', href: base + 'Carrinhos/carrinho.html' },
+            { rotulo: rotuloCarrinho(), href: base + 'Carrinhos/carrinho.html' },
         ];
         if (logado()) itens.push({ rotulo: 'Sair', href: '#', sair: true });
         return itens;

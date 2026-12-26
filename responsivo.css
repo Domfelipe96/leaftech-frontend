@@ -426,3 +426,19 @@ select:focus-visible, textarea:focus-visible {
         animation: none !important;
     }
 }
+
+/* ===== Cabeçalho e rodapé no padrão do espaço, cores do oficial ===== */
+body>header,body>header.header{background:transparent;color:#333;max-width:1152px;width:100%;margin:0 auto;padding:16px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:flex-start}
+@media(min-width:640px){body>header,body>header.header{padding-left:24px;padding-right:24px}}
+body>header .logo{color:#0077b6;font-size:20px;font-weight:800;flex-shrink:0}
+body>header .logo::before{content:"🌿 "}
+body>header h1{color:#0077b6;font-size:20px;margin:0}
+body>header nav ul,body>header>ul{background:#fff;border-radius:24px;padding:4px;gap:4px;display:flex;flex-wrap:wrap;list-style:none;margin:0}
+body>header nav ul li,body>header>ul li{margin:0}
+body>header nav ul li a,body>header>ul li a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;color:#0077b6;font-size:14px;font-weight:500;text-decoration:none;box-sizing:border-box}
+body>header nav ul li a:hover,body>header>ul li a:hover{background:#e6f7ff;text-decoration:none}
+body>header nav ul li a[aria-current="page"],body>header>ul li a[aria-current="page"]{background:#00aeff;color:yellow;font-weight:700}
+body>header .header-buttons{display:flex;gap:4px;background:#fff;border-radius:24px;padding:4px;flex-wrap:wrap}
+body>header .header-buttons a,body>header .header-buttons button{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:#0077b6;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer}
+body>footer{background:#00aeff;color:yellow;max-width:1120px;width:calc(100% - 32px);margin:auto auto 16px;border-radius:24px;padding:20px;box-sizing:border-box;text-align:center}
+body>footer p{margin:0}

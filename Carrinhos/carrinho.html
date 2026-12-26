@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leaf Tech - Carrinho</title>
-    <link rel="stylesheet" href="carrinho.css?v=4">
-    <link rel="stylesheet" href="../responsivo.css?v=10">
+    <link rel="stylesheet" href="carrinho.css?v=5">
+    <link rel="stylesheet" href="../responsivo.css?v=11">
     <script src="../analytics.js?v=2" defer></script>
 </head>
 <body>
@@ -20,11 +20,14 @@
     </header>
 
     <section class="carrinho">
-        <h1>Seu Carrinho</h1>
+        <h1>Carrinho</h1>
+        <div class="carrinho-grade">
         <div id="cart-items"></div>
+        <aside class="resumo-carrinho" aria-label="Resumo do pedido">
+        <h2>Resumo</h2>
         <div id="cart-total"></div>
 
-        <h2>Escolha uma forma de pagamento:</h2>
+        <h3>Escolha uma forma de pagamento:</h3>
         <select id="payment-method">
             <option value="dinheiro">Dinheiro</option>
             <option value="debito">Débito</option>
@@ -57,6 +60,14 @@
         </section>
 
         <button id="finalizar-pedido">Finalizar Pedido</button>
+        <a class="continuar-comprando" href="../Produtos/produtos.html">Continuar comprando</a>
+        <button type="button" id="esvaziar-carrinho">Esvaziar carrinho</button>
+        <div id="confirmar-esvaziar" hidden>
+            <button type="button" id="esvaziar-mesmo">Esvaziar mesmo</button>
+            <button type="button" id="manter-carrinho">Manter</button>
+        </div>
+        </aside>
+        </div>
 
         <section id="pedido-confirmado" hidden>
             <h2>Pedido finalizado com sucesso!</h2>
@@ -80,7 +91,7 @@
     <script src="../config.js?v=2"></script>
     <script src="../documento.js?v=1"></script>
     <script src="../danfe.js?v=1"></script>
-    <script src="carrinho.js?v=8"></script>
-    <script src="../sessao.js?v=4"></script>
+    <script src="carrinho.js?v=9"></script>
+    <script src="../sessao.js?v=5"></script>
 </body>
 </html>

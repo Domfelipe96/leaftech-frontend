@@ -277,3 +277,51 @@ footer {
     margin-top: 12px; padding: 12px 18px; font-size: 16px; border: none;
     border-radius: 5px; background-color: #00aeff; color: #fff; cursor: pointer;
 }
+
+/* Carrinho no padrão do espaço, cores do oficial */
+body{background:whitesmoke}
+.carrinho{width:100%;max-width:1152px;margin:0 auto;padding:4px 16px 40px;box-sizing:border-box;background:transparent;box-shadow:none;border:0}
+@media(min-width:640px){.carrinho{padding-left:24px;padding-right:24px}}
+.carrinho h1{font-size:30px;font-weight:800;color:#333;text-align:left;margin:0}
+.carrinho-grade{display:grid;gap:24px;margin-top:20px;align-items:start}
+@media(min-width:1024px){.carrinho-grade{grid-template-columns:1fr 320px}}
+#cart-items{background:#fff;border-radius:24px;padding:0 16px}
+#cart-items:has(.carrinho-vazio){background:transparent;padding:0}
+.carrinho-vazio{border:2px dashed #bde0fe;border-radius:24px;padding:48px 20px;text-align:center;color:#555;background:#fff}
+.cart-item{display:flex;align-items:center;gap:12px;padding:16px 0;margin:0;border:0;border-bottom:1px solid #e6f7ff;border-radius:0;box-shadow:none;background:#fff;text-align:left}
+.cart-item:last-child{border-bottom:0}
+.cart-item-foto{width:64px;height:64px;object-fit:contain;flex:0 0 auto}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info h3{margin:0;font-size:16px;color:#333}
+.cart-item-info p{margin:2px 0 0;font-size:14px;color:#555}
+.cart-estoque-aviso{color:#b3261e!important;font-weight:500}
+.remover-item{background:none;border:0;color:#b3261e;font-size:14px;font-weight:500;padding:0;margin-top:4px;min-height:36px;cursor:pointer}
+.quantity-controls{display:flex;align-items:center;gap:4px;background:#e6f7ff;border-radius:999px;padding:4px}
+.quantity-controls button{width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:#0077b6;font-size:18px;font-weight:700;cursor:pointer;line-height:1;padding:0}
+.quantity-controls button:disabled{opacity:.4;cursor:not-allowed}
+.quantidade-atual{min-width:28px;text-align:center;font-weight:700;color:#333}
+.resumo-carrinho{background:#fff;border-radius:24px;padding:20px}
+.resumo-carrinho h2{margin:0;font-size:18px;color:#333;text-align:left}
+.resumo-carrinho h3{font-size:15px;color:#333;margin:18px 0 8px;text-align:left}
+.resumo-linha{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:#555;margin-top:6px}
+.resumo-total span{font-size:16px;font-weight:700;color:#333}
+.resumo-total strong{font-size:24px;font-weight:800;color:#0077b6}
+#payment-method{width:100%;padding:10px 14px;border:1px solid #bde0fe;border-radius:999px;font-size:16px;background:#fff;box-sizing:border-box}
+#resumo-cadastro{background:#e6f7ff;border-radius:16px;padding:16px;margin-top:16px;text-align:left}
+#resumo-cadastro h2{font-size:16px}
+#resumo-dados{font-size:14px;color:#555;line-height:1.5;overflow-wrap:anywhere}
+#completar-documento{display:flex;flex-direction:column;gap:8px}
+#completar-documento[hidden]{display:none}
+#completar-documento input,#completar-documento select{padding:10px 14px;border:1px solid #bde0fe;border-radius:999px;font-size:16px;box-sizing:border-box;width:100%}
+#salvar-documento,#baixar-danfe,#acompanhar-entrega{border:0;border-radius:999px;background:#00aeff;color:yellow;font-weight:700;padding:10px 20px;min-height:44px;cursor:pointer}
+#finalizar-pedido{display:block;width:100%;border:0;border-radius:999px;background:#00aeff;color:yellow;font-weight:700;font-size:16px;padding:12px 20px;min-height:48px;margin-top:16px;cursor:pointer}
+#finalizar-pedido:hover,#salvar-documento:hover{background:#45a049;color:#fff}
+.continuar-comprando{display:block;text-align:center;background:#e6f7ff;color:#0077b6;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 20px;margin-top:8px}
+.carrinho-vazio .continuar-comprando{display:inline-block;background:#00aeff;color:yellow;padding:10px 20px;margin-top:16px}
+#esvaziar-carrinho{display:block;width:100%;background:none;border:0;color:#b3261e;font-size:14px;font-weight:500;margin-top:12px;min-height:36px;cursor:pointer}
+#confirmar-esvaziar{display:flex;justify-content:center;gap:8px;margin-top:12px}
+#confirmar-esvaziar[hidden]{display:none}
+#esvaziar-mesmo{border:0;border-radius:999px;background:#b3261e;color:#fff;font-weight:700;padding:6px 16px;min-height:36px;cursor:pointer}
+#manter-carrinho{background:none;border:0;color:#555;font-weight:500;min-height:36px;cursor:pointer}
+#pedido-confirmado{background:#e6f7ff;border-radius:16px;padding:16px;margin-top:16px;text-align:left}
+.qr-container{background:#fff;border-radius:24px;padding:20px;margin-top:24px;text-align:center}

@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leaf Tech - Meu Perfil</title>
-    <link rel="stylesheet" href="styleperfil.css?v=2">
-    <link rel="stylesheet" href="../responsivo.css?v=10">
+    <link rel="stylesheet" href="styleperfil.css?v=3">
+    <link rel="stylesheet" href="../responsivo.css?v=11">
     <script src="../analytics.js?v=2" defer></script>
 </head>
 <body>
@@ -22,6 +22,7 @@
     </header>
 
     <main class="perfil-container">
+        <h1 class="perfil-titulo">Meu Perfil</h1>
         <section class="cartao-perfil" aria-label="Dados do cliente">
             <div class="avatar-perfil" id="avatarPerfil" aria-hidden="true">🌿</div>
             <h1 id="nomeCliente">Meu Perfil</h1>
@@ -59,6 +60,22 @@
             <p id="avisoPedidos" class="aviso-pedidos">Carregando seus pedidos... se o servidor estiver acordando, pode levar alguns segundos.</p>
             <div id="listaPedidos"></div>
         </section>
+
+        <div class="perfil-inferior">
+            <section class="cartao-inferior" aria-label="Seu carrinho">
+                <h2>Seu carrinho</h2>
+                <div id="resumoCarrinhoPerfil"><p class="texto-suave">Carregando…</p></div>
+                <div class="acoes-inferior">
+                    <a class="botao-primario" href="../Carrinhos/carrinho.html">Abrir carrinho</a>
+                    <a class="botao-secundario" href="../Produtos/produtos.html">Ver produtos</a>
+                </div>
+            </section>
+            <section class="cartao-inferior" aria-label="Conta, pedidos e entrega">
+                <h2>Conta, pedidos e entrega</h2>
+                <p class="texto-suave">Seus dados, o histórico de pedidos com status e a DANFE de cada compra ficam aqui. Depois de finalizar um pedido, acompanhe a entrega em tempo real.</p>
+                <a class="botao-primario" href="../Delivery/delivery.html">Acompanhar entrega</a>
+            </section>
+        </div>
     </main>
 
     <footer>
@@ -68,7 +85,7 @@
     <script src="../config.js?v=2"></script>
     <script src="../documento.js?v=1"></script>
     <script src="../danfe.js?v=1"></script>
-    <script src="perfil.js?v=3"></script>
-    <script src="../sessao.js?v=4"></script>
+    <script src="perfil.js?v=4"></script>
+    <script src="../sessao.js?v=5"></script>
 </body>
 </html>

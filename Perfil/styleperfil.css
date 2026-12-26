@@ -188,3 +188,52 @@ footer {
     margin-top: 12px; padding: 12px 18px; font-size: 16px; border: none;
     border-radius: 5px; background-color: #00aeff; color: #fff; cursor: pointer;
 }
+
+/* Meu Perfil no padrão do espaço, cores do oficial */
+body{background:whitesmoke}
+.perfil-container{width:100%;max-width:1152px;margin:0 auto;padding:4px 16px 40px;box-sizing:border-box}
+@media(min-width:640px){.perfil-container{padding-left:24px;padding-right:24px}}
+.perfil-titulo{font-size:30px;font-weight:800;color:#333;margin:0;text-align:left}
+.cartao-perfil,.pedidos{background:#fff;border:0;border-radius:24px;box-shadow:none;padding:20px;margin-top:20px;text-align:left}
+@media(min-width:640px){.cartao-perfil,.pedidos{padding:24px}}
+.avatar-perfil{display:none}
+.cartao-perfil h1{font-size:18px;color:#333;margin:0;text-align:left}
+.descricao-perfil{font-size:14px;color:#555;margin-top:8px}
+.dados-perfil{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 0;padding:0;list-style:none;font-size:14px}
+@media(min-width:640px){.dados-perfil{grid-template-columns:1fr 1fr}}
+.dados-perfil li{display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.dados-perfil strong{color:#555;font-weight:500}
+.dados-perfil span{font-weight:600;color:#333}
+.botao-loja{display:inline-block;background:#00aeff;color:yellow;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 20px;margin-top:16px}
+.botao-loja:hover{background:#45a049;color:#fff}
+#completar-documento{display:flex;flex-direction:column;gap:8px;background:#e6f7ff;border-radius:16px;padding:16px;margin-top:16px}
+#completar-documento[hidden]{display:none}
+#completar-documento input,#completar-documento select{padding:10px 14px;border:1px solid #bde0fe;border-radius:999px;font-size:16px;box-sizing:border-box;width:100%}
+#salvar-documento{border:0;border-radius:999px;background:#00aeff;color:yellow;font-weight:700;padding:10px 20px;min-height:44px;cursor:pointer}
+.pedidos h2{font-size:16px;color:#333;margin:0;text-align:left}
+.aviso-pedidos{font-size:14px;color:#555}
+#listaPedidos{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.pedido{background:#e6f7ff;border:0;border-radius:16px;box-shadow:none;padding:16px;margin:0}
+.pedido-cabecalho{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.pedido-data{font-weight:600;color:#333;display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pedido-selo{background:#fff;color:#0077b6;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
+.pedido-selo.cancelado{color:#b3261e}
+.pedido-total{font-size:18px;font-weight:800;color:#0077b6;margin:0}
+.pedido-itens{list-style:none;margin:8px 0 0;padding:0;font-size:14px;color:#555}
+.pedido-itens li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.pedido-pagamento{font-size:14px;color:#555;margin:4px 0 0}
+.pedido-etapas{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:12px 0 0;padding:0;font-size:12px}
+.pedido-etapas li{background:#fff;color:#555;border-radius:999px;padding:4px 10px}
+.pedido-etapas li.feita{background:#00aeff;color:yellow;font-weight:700}
+.baixar-danfe{border:0;border-radius:999px;background:#fff;color:#0077b6;font-weight:700;padding:8px 16px;min-height:40px;margin-top:12px;cursor:pointer}
+.perfil-inferior{display:grid;gap:24px;margin-top:20px}
+@media(min-width:1024px){.perfil-inferior{grid-template-columns:1fr 1fr}}
+.cartao-inferior{background:#fff;border-radius:24px;padding:20px;text-align:left}
+.cartao-inferior h2{font-size:18px;color:#333;margin:0}
+.texto-suave{font-size:14px;color:#555;line-height:1.5}
+.linha-carrinho-perfil{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#333;padding:3px 0}
+.rodape-carrinho-perfil{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e6f7ff;margin-top:12px;padding-top:12px;font-size:14px;color:#555}
+.rodape-carrinho-perfil strong{font-size:20px;font-weight:800;color:#0077b6}
+.acoes-inferior{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.botao-primario{display:inline-block;background:#00aeff;color:yellow;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 20px}
+.botao-secundario{display:inline-block;background:#e6f7ff;color:#0077b6;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 20px}
