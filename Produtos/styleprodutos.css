@@ -446,3 +446,69 @@ body.modal-aberto { overflow: hidden; }
     .produto-icone { transition: none; }
     .produto-icone:hover { transform: none; }
 }
+
+/* ===== Loja no padrão visual do espaço, cores padrão do site oficial ===== */
+.produtos-list{width:100%;max-width:1152px;margin:0 auto;padding:16px 16px 40px;box-sizing:border-box;align-items:stretch}
+@media(min-width:640px){.produtos-list{padding-left:24px;padding-right:24px}}
+.loja-hero{background:#00aeff;border-radius:24px;padding:24px 20px;color:#fff;text-align:left}
+@media(min-width:640px){.loja-hero{padding-left:32px;padding-right:32px}}
+.loja-eyebrow{margin:0;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.loja-hero h1{margin:4px 0 0;font-size:30px;line-height:1.2;font-weight:800;color:yellow;text-align:left}
+@media(min-width:640px){.loja-hero h1{font-size:36px}}
+.loja-hero-texto{max-width:576px;margin:8px 0 0;color:#fff;line-height:1.5}
+.loja-status{margin:16px 0 0;font-size:14px;color:#fff}
+.loja-ferramentas{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.loja-controles{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.busca-container{flex:1 1 220px;min-width:0;padding:0;margin:0;justify-content:flex-start}
+#busca-produtos{width:100%;padding:8px 16px;border:1px solid #bde0fe;background:#fff;border-radius:999px}
+.ordenacao-produtos{padding:8px 12px;font-size:16px;border:1px solid #bde0fe;background:#fff;border-radius:999px;min-height:44px;color:#333}
+.visualizacao-produtos{margin:0;padding:4px;background:#e6f7ff;border-radius:999px;gap:4px}
+.btn-visualizacao{border:0;background:transparent;color:#0077b6;padding:4px 12px;min-height:36px;font-size:14px}
+.btn-visualizacao.ativo{background:#00aeff;color:yellow}
+.filtros-categorias{margin:0;padding:0;justify-content:flex-start;gap:6px}
+.filtro-categoria{border:0;background:#fff;color:#0077b6;padding:4px 12px;font-size:14px;min-height:36px}
+.filtro-categoria.ativo{background:#00aeff;color:yellow}
+.produtos-lista.modo-detalhado{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px;width:100%}
+@media(min-width:640px){.produtos-lista.modo-detalhado{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.produtos-lista.modo-detalhado{grid-template-columns:repeat(3,1fr)}}
+.product-item{margin:0;padding:16px;max-width:none;border:0;border-radius:24px;box-shadow:none;display:flex;flex-direction:column;align-items:stretch;gap:0;background:#fff}
+.product-item:hover{box-shadow:none;transform:none}
+.produto-abrir{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;padding:0;cursor:pointer;font-family:Arial,sans-serif;width:100%}
+.product-image{align-self:center;background:none;padding:0;border-radius:0}
+.product-image img{width:144px;height:144px;object-fit:contain;filter:none}
+.product-item:hover .product-image img{transform:none}
+.categoria-badge{background:none;border:0;color:#0077b6;padding:0;margin:8px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.product-name{font-size:18px;color:#333;margin-top:2px}
+.product-description{font-size:14px;color:#555;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
+.produto-rodape{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.produto-preco-estoque{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.produto-preco{font-size:20px;font-weight:800;color:#0077b6}
+.estoque-badge{margin:0;padding:2px 8px;background:#e6f7ff;color:#0077b6;border:0}
+.estoque-badge.baixo{background:#fff3d6;color:#8a5a00}
+.estoque-badge.esgotado{background:#fdecec;color:#b3261e}
+.btn-adicionar{border:0;border-radius:999px;background:#00aeff;color:yellow;font-weight:700;padding:8px 16px;min-height:44px;cursor:pointer;font-size:15px}
+.btn-adicionar:hover:not(:disabled){background:#45a049;color:#fff}
+.btn-adicionar:disabled{background:#e6f7ff;color:#0077b6;cursor:not-allowed}
+.seletor-quantidade{display:flex;align-items:center;gap:4px;background:#e6f7ff;border-radius:999px;padding:4px}
+.seletor-quantidade button{width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:#0077b6;font-size:18px;font-weight:700;cursor:pointer;line-height:1}
+.seletor-quantidade button:disabled{opacity:.4;cursor:not-allowed}
+.quantidade-numero{min-width:28px;text-align:center;font-weight:700;color:#333}
+.produtos-lista.modo-resumido{display:block;background:#fff;border-radius:24px;padding:0 16px;margin:20px 0 0;width:100%;box-sizing:border-box}
+.produto-linha{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e6f7ff}
+.produto-linha:last-child{border-bottom:0}
+.produto-linha-abrir{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;text-align:left;font-family:Arial,sans-serif}
+.produto-linha-abrir img{width:48px;height:48px;object-fit:contain;flex:0 0 auto}
+.produto-linha-textos{display:flex;flex-direction:column;min-width:0}
+.produto-linha-nome{font-weight:700;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.produto-linha-meta{font-size:14px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.produto-linha-preco{font-weight:800;color:#0077b6;white-space:nowrap}
+.produtos-vazio{background:#fff;border-radius:24px;padding:40px 20px;text-align:center;color:#555;margin-top:20px}
+.produtos-carregando,.produtos-erro{text-align:center;padding:64px 16px;color:#555}
+@media(max-width:640px){.produto-linha{gap:8px}.produto-linha-preco{font-size:14px}.btn-adicionar{padding:8px 12px}}
+body .produtos-list{width:100%;max-width:1152px;margin:0 auto;text-align:left}
+body .produtos-list .loja-hero h1{text-align:left}
+body .produtos-lista.modo-detalhado .product-item{width:auto;flex-wrap:nowrap;text-align:left}
+body .produtos-lista .product-item button{width:auto}
+body .produtos-lista .produto-abrir{width:100%}
+body .produtos-lista .product-name,body .produtos-lista .product-description{text-align:left}
+@media(max-width:768px){body .produtos-list{margin-top:0;margin-bottom:0}body .produtos-lista .product-item button{min-height:0}body .produtos-lista .btn-adicionar{min-height:44px}}

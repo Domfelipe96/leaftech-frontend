@@ -1,6 +1,7 @@
 let todosProdutos = [];
 let categoriaSelecionada = 'Todos';
 let termoBusca = '';
+let ordenacaoSelecionada = 'nome';
 let visualizacaoSelecionada = localStorage.getItem('leaftech-visualizacao-produtos') === 'resumida'
     ? 'resumida' : 'detalhada';
 let produtoModal = null;
@@ -43,6 +44,65 @@ function normalizarTexto(texto) {
     return (texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
+function formatarPreco(valor) {
+    return (valor ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+function textoEstoque(produto) {
+    const estoque = produto.estoque ?? 0;
+    if (estoque <= 0) return 'Esgotado';
+    if (estoque <= 15) return `Últimas ${estoque} unidades`;
+    return `${estoque} em estoque`;
+}
+function classeEstoque(produto) {
+    const estoque = produto.estoque ?? 0;
+    if (estoque <= 0) return 'esgotado';
+    if (estoque <= 15) return 'baixo';
+    return '';
+}
+function quantidadeNoCarrinho(produtoId) {
+    const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+    return carrinho.find(item => item.id === produtoId)?.quantidade || 0;
+}
+function controleProdutoHtml(produto) {
+    const estoque = produto.estoque ?? 0;
+    const quantidade = quantidadeNoCarrinho(produto._id);
+    if (estoque <= 0) return '<button type="button" class="btn-adicionar" disabled>Esgotado</button>';
+    if (quantidade <= 0) return `<button type="button" class="btn-adicionar add-to-cart" data-id="${produto._id}" aria-label="Adicionar ${escaparHtml(produto.nome)} ao carrinho">Adicionar</button>`;
+    return `<div class="seletor-quantidade" aria-label="Quantidade de ${escaparHtml(produto.nome)} no carrinho">
+        <button type="button" class="quantidade-menos" data-id="${produto._id}" aria-label="Diminuir quantidade de ${escaparHtml(produto.nome)}">−</button>
+        <span class="quantidade-numero">${quantidade}</span>
+        <button type="button" class="quantidade-mais" data-id="${produto._id}" aria-label="Aumentar quantidade de ${escaparHtml(produto.nome)}" ${quantidade >= estoque ? 'disabled' : ''}>+</button>
+    </div>`;
+}
+function alterarQuantidadeCarrinho(produto, delta) {
+    let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+    const existente = carrinho.find(item => item.id === produto._id);
+    if (!existente && delta > 0) {
+        carrinho.push({ id: produto._id, nome: produto.nome, preco: produto.preco, quantidade: 1, estoque: produto.estoque, data: new Date().toISOString() });
+    } else if (existente) {
+        existente.quantidade = Math.min(produto.estoque ?? Infinity, (existente.quantidade || 1) + delta);
+        existente.preco = produto.preco;
+        existente.estoque = produto.estoque;
+        if (existente.quantidade <= 0) carrinho = carrinho.filter(item => item.id !== produto._id);
+    }
+    localStorage.setItem('carrinho', JSON.stringify(carrinho));
+    aplicarFiltros();
+}
+function configurarControlesProduto() {
+    document.querySelectorAll('.add-to-cart').forEach(botao => botao.addEventListener('click', () => {
+        const produto = todosProdutos.find(p => p._id === botao.dataset.id);
+        if (produto) alterarQuantidadeCarrinho(produto, 1);
+    }));
+    document.querySelectorAll('.quantidade-mais').forEach(botao => botao.addEventListener('click', () => {
+        const produto = todosProdutos.find(p => p._id === botao.dataset.id);
+        if (produto) alterarQuantidadeCarrinho(produto, 1);
+    }));
+    document.querySelectorAll('.quantidade-menos').forEach(botao => botao.addEventListener('click', () => {
+        const produto = todosProdutos.find(p => p._id === botao.dataset.id);
+        if (produto) alterarQuantidadeCarrinho(produto, -1);
+    }));
+}
+
 // Aplica categoria + busca juntos
 function aplicarFiltros() {
     const termo = normalizarTexto(termoBusca.trim());
@@ -51,7 +111,12 @@ function aplicarFiltros() {
         (!termo || normalizarTexto(p.nome).includes(termo) ||
          normalizarTexto(p.descricao).includes(termo) ||
          normalizarTexto(p.categoria).includes(termo)));
-    exibirProdutos(filtrados);
+    const ordenados = [...filtrados].sort((a, b) => {
+        if (ordenacaoSelecionada === 'menor-preco') return (a.preco ?? 0) - (b.preco ?? 0);
+        if (ordenacaoSelecionada === 'maior-preco') return (b.preco ?? 0) - (a.preco ?? 0);
+        return a.nome.localeCompare(b.nome, 'pt-BR');
+    });
+    exibirProdutos(ordenados);
 }
 
 function configurarBusca() {
@@ -68,8 +133,10 @@ function configurarFiltroCategorias() {
     document.querySelectorAll('.filtro-categoria').forEach(botao => {
         botao.addEventListener('click', () => {
             categoriaSelecionada = botao.dataset.categoria;
-            document.querySelectorAll('.filtro-categoria').forEach(b =>
-                b.classList.toggle('ativo', b === botao));
+            document.querySelectorAll('.filtro-categoria').forEach(b => {
+                b.classList.toggle('ativo', b === botao);
+                b.setAttribute('aria-pressed', String(b === botao));
+            });
             aplicarFiltros();
         });
     });
@@ -122,10 +189,10 @@ function abrirModalProduto(produto, origem) {
     document.getElementById('modal-produto-descricao').textContent =
         produto.descricao || 'Descrição não disponível.';
     document.getElementById('modal-produto-preco').textContent =
-        `R$ ${(produto.preco ?? 0).toFixed(2)}`;
+        formatarPreco(produto.preco);
     const seloEstoque = document.getElementById('modal-produto-estoque');
-    seloEstoque.textContent = estoque > 0 ? `Em estoque: ${estoque}` : 'Esgotado';
-    seloEstoque.classList.toggle('esgotado', estoque <= 0);
+    seloEstoque.textContent = textoEstoque(produto);
+    seloEstoque.className = `estoque-badge ${classeEstoque(produto)}`;
 
     const input = document.getElementById('modal-quantidade');
     input.value = 1;
@@ -177,115 +244,69 @@ function configurarModalProduto() {
             estoque: produtoModal.estoque
         });
         fecharModalProduto();
+        aplicarFiltros();
     });
 }
 
 // Função para exibir os produtos na página
 function exibirProdutos(produtos) {
     const produtosLista = document.getElementById('produtos-lista');
-
-    if (!produtosLista) {
-        console.error("Elemento 'produtos-lista' não encontrado no HTML.");
-        return;
-    }
-
-    // Limpa a lista antes de exibir os produtos
+    if (!produtosLista) return;
     produtosLista.innerHTML = '';
     produtosLista.classList.toggle('modo-resumido', visualizacaoSelecionada === 'resumida');
+    produtosLista.classList.toggle('modo-detalhado', visualizacaoSelecionada !== 'resumida');
 
     if (produtos.length === 0) {
         produtosLista.innerHTML = '<p class="produtos-vazio">Nenhum produto encontrado para essa busca.</p>';
         return;
     }
 
-    // Visualização resumida: só ícone/foto (com o nome embaixo para identificar);
-    // selecionar abre a tela de descrição com quantidade e carrinho.
     if (visualizacaoSelecionada === 'resumida') {
         produtos.forEach(produto => {
-            const icone = document.createElement('button');
-            icone.type = 'button';
-            icone.classList.add('produto-icone');
-            icone.setAttribute('aria-label', `Ver descrição de ${produto.nome}`);
-            icone.innerHTML = `
-                <span class="produto-icone-foto">
+            const linha = document.createElement('article');
+            linha.classList.add('produto-linha');
+            linha.innerHTML = `
+                <button type="button" class="produto-linha-abrir" aria-label="Ver descrição de ${escaparHtml(produto.nome)}">
                     <img src="${imagemDoProduto(produto)}" alt="" loading="lazy" width="512" height="512" />
-                    ${(produto.estoque ?? 0) > 0 ? '' : '<span class="produto-icone-esgotado">Esgotado</span>'}
-                </span>
-                <span class="produto-icone-nome">${escaparHtml(produto.nome)}</span>
+                    <span class="produto-linha-textos">
+                        <span class="produto-linha-nome">${escaparHtml(produto.nome)}</span>
+                        <span class="produto-linha-meta">${escaparHtml(produto.categoria || '')} · ${textoEstoque(produto)}</span>
+                    </span>
+                </button>
+                <span class="produto-linha-preco">${formatarPreco(produto.preco)}</span>
+                ${controleProdutoHtml(produto)}
             `;
-            icone.addEventListener('click', () => abrirModalProduto(produto, icone));
-            produtosLista.appendChild(icone);
+            linha.querySelector('.produto-linha-abrir').addEventListener('click', evento =>
+                abrirModalProduto(produto, evento.currentTarget));
+            produtosLista.appendChild(linha);
         });
+        configurarControlesProduto();
         return;
     }
 
-    // Itera sobre os produtos e cria o HTML para cada produto
     produtos.forEach(produto => {
-        const produtoItem = document.createElement('div');
+        const produtoItem = document.createElement('article');
         produtoItem.classList.add('product-item');
-        const imagemProduto = imagemDoProduto(produto);
-
         produtoItem.innerHTML = `
-            <div class="product-image">
-                <img src="${imagemProduto}" alt="${produto.nome} fresco da Leaf Tech" loading="lazy" width="512" height="512" />
-            </div>
-            <div class="product-details">
-                <h2 class="product-name">${produto.nome}</h2>
-                ${produto.categoria ? `<span class="categoria-badge">${produto.categoria}</span>` : ''}
-                <p class="product-description">${produto.descricao || 'Descrição não disponível.'}</p>
-                <p>R$ ${produto.preco?.toFixed(2) || '0.00'}</p>
-                ${(produto.estoque ?? 0) > 0
-                    ? `<span class="estoque-badge">Em estoque: ${produto.estoque}</span>`
-                    : '<span class="estoque-badge esgotado">Esgotado</span>'}
-                <div class="quantity-selector">
-                    <button class="btn decrease-quantity" data-id="${produto._id}" data-action="decrease">-</button>
-                    <input type="number" class="quantity-input" value="1" min="1" max="${produto.estoque ?? 1}" data-id="${produto._id}" />
-                    <button class="btn increase-quantity" data-id="${produto._id}" data-action="increase">+</button>
+            <button type="button" class="produto-abrir" aria-label="Ver descrição de ${escaparHtml(produto.nome)}">
+                <span class="product-image"><img src="${imagemDoProduto(produto)}" alt="" loading="lazy" width="512" height="512" /></span>
+                <span class="categoria-badge">${escaparHtml(produto.categoria || '')}</span>
+                <span class="product-name">${escaparHtml(produto.nome)}</span>
+                <span class="product-description">${escaparHtml(produto.descricao || 'Descrição não disponível.')}</span>
+            </button>
+            <div class="produto-rodape">
+                <div class="produto-preco-estoque">
+                    <span class="produto-preco">${formatarPreco(produto.preco)}</span>
+                    <span class="estoque-badge ${classeEstoque(produto)}">${textoEstoque(produto)}</span>
                 </div>
-                <button class="btn add-to-cart" data-id="${produto._id}" data-nome="${produto.nome}" data-preco="${produto.preco}" data-estoque="${produto.estoque ?? 0}" ${(produto.estoque ?? 0) > 0 ? '' : 'disabled'}>${(produto.estoque ?? 0) > 0 ? 'Adicionar ao Carrinho' : 'Esgotado'}</button>
+                ${controleProdutoHtml(produto)}
             </div>
         `;
-
+        produtoItem.querySelector('.produto-abrir').addEventListener('click', evento =>
+            abrirModalProduto(produto, evento.currentTarget));
         produtosLista.appendChild(produtoItem);
     });
-
-    // Adiciona eventos aos botões de quantidade e "Adicionar ao Carrinho"
-    configurarBotoesCarrinho();
-    configurarBotoesQuantidade();
-}
-
-// Função para configurar os eventos dos botões de adicionar ao carrinho
-function configurarBotoesCarrinho() {
-    document.querySelectorAll('.add-to-cart').forEach(button => {
-        button.addEventListener('click', () => {
-            const produtoId = button.getAttribute('data-id');
-            const produtoNome = button.getAttribute('data-nome');
-            const produtoPreco = button.getAttribute('data-preco');
-            const quantidade = document.querySelector(`.quantity-input[data-id="${produtoId}"]`).value;
-
-            adicionarAoCarrinho({ id: produtoId, nome: produtoNome, preco: produtoPreco, quantidade: parseInt(quantidade), estoque: parseInt(button.getAttribute('data-estoque')) || null });
-        });
-    });
-}
-
-// Função para configurar os botões de quantidade (+ e -)
-function configurarBotoesQuantidade() {
-    document.querySelectorAll('.increase-quantity').forEach(button => {
-        button.addEventListener('click', () => {
-            const input = document.querySelector(`.quantity-input[data-id="${button.getAttribute('data-id')}"]`);
-            const maximo = parseInt(input.max) || Infinity;
-            if (parseInt(input.value) < maximo) input.value = parseInt(input.value) + 1;
-        });
-    });
-
-    document.querySelectorAll('.decrease-quantity').forEach(button => {
-        button.addEventListener('click', () => {
-            const input = document.querySelector(`.quantity-input[data-id="${button.getAttribute('data-id')}"]`);
-            if (parseInt(input.value) > 1) {
-                input.value = parseInt(input.value) - 1;
-            }
-        });
-    });
+    configurarControlesProduto();
 }
 
 // Função para adicionar um produto ao carrinho
@@ -312,7 +333,6 @@ function adicionarAoCarrinho(produto) {
     }
     localStorage.setItem('carrinho', JSON.stringify(carrinho));
 
-    alert("Produto foi adicionado ao carrinho!");
 }
 
 // Função para obter produtos da API
@@ -324,16 +344,18 @@ async function obterProdutos() {
         try {
             if (produtosLista) {
                 produtosLista.innerHTML = tentativa === 1
-                    ? '<p>Carregando produtos...</p>'
-                    : '<p>Acordando o servidor, só um instante...</p>';
+                    ? '<p class="produtos-carregando">Carregando a loja… o servidor pode levar alguns segundos para acordar.</p>'
+                    : '<p class="produtos-carregando">Acordando o servidor, só um instante...</p>';
             }
             const response = await fetch(`${API_BASE_URL}/produtos`, { method: 'GET' });
             if (!response.ok) throw new Error(`Erro: ${response.status}`);
 
             todosProdutos = await response.json();
+            const status = document.getElementById('loja-status');
+            if (status) status.textContent = `${todosProdutos.length} produtos · catálogo atualizado`;
             configurarFiltroCategorias();
             configurarBusca();
-            exibirProdutos(todosProdutos); // Exibe os produtos na página
+            aplicarFiltros();
             return;
         } catch (error) {
             console.error(`Tentativa ${tentativa} falhou:`, error);
@@ -341,13 +363,17 @@ async function obterProdutos() {
         }
     }
     if (produtosLista) {
-        produtosLista.innerHTML = '<p>Erro ao carregar os produtos. Verifique sua conexão e recarregue a página.</p>';
+        produtosLista.innerHTML = '<div class="produtos-erro"><p>Erro ao carregar os produtos. Verifique sua conexão.</p><button type="button" class="btn-adicionar" onclick="location.reload()">Tentar de novo</button></div>';
     }
 }
 
 // Executa a função assim que a página for carregada
 document.addEventListener('DOMContentLoaded', () => {
     configurarVisualizacao();
+    document.getElementById('ordenacao-produtos')?.addEventListener('change', evento => {
+        ordenacaoSelecionada = evento.target.value;
+        if (todosProdutos.length > 0) aplicarFiltros();
+    });
     configurarModalProduto();
     obterProdutos();
 });

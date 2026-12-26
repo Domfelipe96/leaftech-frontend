@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leaf Tech - Fazenda Urbana</title>
-    <link rel="stylesheet" href="styleprodutos.css?v=8">
+    <link rel="stylesheet" href="styleprodutos.css?v=9">
     <link rel="stylesheet" href="../responsivo.css?v=10">
     <script src="../analytics.js?v=2" defer></script>
 </head>
@@ -22,20 +22,33 @@
     </header>
 
     <section class="produtos-list">
-        <h1>Veja nossos produtos disponíveis:</h1>
-        <div class="busca-container">
-            <input type="search" id="busca-produtos" placeholder="Buscar produto... (ex.: banana, tempero)" aria-label="Buscar produto" />
+        <div class="loja-hero">
+            <p class="loja-eyebrow">Hortifruti · Fazenda Urbana</p>
+            <h1>Produtos frescos, direto da Leaf Tech</h1>
+            <p class="loja-hero-texto">Frutas, verduras, legumes e temperos frescos, com preços e estoque atualizados do catálogo da loja. Monte seu carrinho e finalize sua compra.</p>
+            <p class="loja-status" id="loja-status">Carregando catálogo…</p>
         </div>
-        <div class="filtros-categorias">
-            <button type="button" class="filtro-categoria ativo" data-categoria="Todos">Todos</button>
-            <button type="button" class="filtro-categoria" data-categoria="Frutas">Frutas</button>
-            <button type="button" class="filtro-categoria" data-categoria="Verduras e Legumes">Verduras e Legumes</button>
-            <button type="button" class="filtro-categoria" data-categoria="Temperos Frescos">Temperos Frescos</button>
-        </div>
-        <div class="visualizacao-produtos" role="group" aria-label="Modo de visualização dos produtos">
-            <span>Visualização:</span>
-            <button type="button" class="btn-visualizacao ativo" data-visualizacao="detalhada" aria-pressed="true">Detalhada</button>
-            <button type="button" class="btn-visualizacao" data-visualizacao="resumida" aria-pressed="false">Resumida (ícones)</button>
+        <div class="loja-ferramentas">
+            <div class="loja-controles">
+                <div class="busca-container">
+                    <input type="search" id="busca-produtos" placeholder="Buscar banana, tomate, tempero…" aria-label="Buscar produto" />
+                </div>
+                <select id="ordenacao-produtos" class="ordenacao-produtos" aria-label="Ordenar produtos">
+                    <option value="nome">Nome</option>
+                    <option value="menor-preco">Menor preço</option>
+                    <option value="maior-preco">Maior preço</option>
+                </select>
+                <div class="visualizacao-produtos" role="group" aria-label="Modo de visualização dos produtos">
+                    <button type="button" class="btn-visualizacao ativo" data-visualizacao="detalhada" aria-pressed="true">Detalhada</button>
+                    <button type="button" class="btn-visualizacao" data-visualizacao="resumida" aria-pressed="false">Resumida</button>
+                </div>
+            </div>
+            <div class="filtros-categorias" aria-label="Filtrar por categoria">
+                <button type="button" class="filtro-categoria ativo" data-categoria="Todos" aria-pressed="true">Todas</button>
+                <button type="button" class="filtro-categoria" data-categoria="Frutas" aria-pressed="false">Frutas</button>
+                <button type="button" class="filtro-categoria" data-categoria="Verduras e Legumes" aria-pressed="false">Verduras e Legumes</button>
+                <button type="button" class="filtro-categoria" data-categoria="Temperos Frescos" aria-pressed="false">Temperos Frescos</button>
+            </div>
         </div>
         <div id="produtos-lista" class="produtos-lista">
             <!-- Produtos serão inseridos aqui dinamicamente -->
@@ -70,7 +83,7 @@
     </footer>
 
     <script src="../config.js?v=2"></script>
-    <script src="produtos.js?v=9"></script>
+    <script src="produtos.js?v=10"></script>
     <script src="../sessao.js?v=4"></script>
 </body>
 </html>
