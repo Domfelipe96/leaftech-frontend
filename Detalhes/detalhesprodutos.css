@@ -96,9 +96,9 @@ header ul li a:hover {
 }
 
 .btn:hover {
-  color: white;
-  background-color: #45a049;
-  /* Tom mais escuro do verde */
+  color: #04344d;
+  background-color: yellow;
+  /* Amarelo padrão do site */
 }
 
 footer {

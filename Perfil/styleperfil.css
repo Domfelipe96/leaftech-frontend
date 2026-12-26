@@ -205,7 +205,7 @@ body{background:whitesmoke}
 .dados-perfil strong{color:#555;font-weight:500}
 .dados-perfil span{font-weight:600;color:#333}
 .botao-loja{display:inline-block;background:#00aeff;color:yellow;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 20px;margin-top:16px}
-.botao-loja:hover{background:#45a049;color:#fff}
+.botao-loja:hover{background:yellow;color:#04344d}
 #completar-documento{display:flex;flex-direction:column;gap:8px;background:#e6f7ff;border-radius:16px;padding:16px;margin-top:16px}
 #completar-documento[hidden]{display:none}
 #completar-documento input,#completar-documento select{padding:10px 14px;border:1px solid #bde0fe;border-radius:999px;font-size:16px;box-sizing:border-box;width:100%}

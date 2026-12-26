@@ -127,8 +127,8 @@ header ul li a:hover {
 
 /* Efeito de hover para os botões */
 .cart-item .quantity-controls button:hover {
-    background-color: #45a049;
-    color: white;
+    background-color: yellow;
+    color: #04344d;
 }
 
 /* Ajustando o tamanho da imagem para que fique similar ao primeiro código */
@@ -150,9 +150,9 @@ button {
     font-size: 16px;
 }
 
-button:hover {
-    color: white;
-    background-color: #45a049;
+#finalizar-pedido:hover {
+    color: #04344d;
+    background-color: yellow;
 }
 
 #cart-total {
@@ -315,7 +315,7 @@ body{background:whitesmoke}
 #completar-documento input,#completar-documento select{padding:10px 14px;border:1px solid #bde0fe;border-radius:999px;font-size:16px;box-sizing:border-box;width:100%}
 #salvar-documento,#baixar-danfe,#acompanhar-entrega{border:0;border-radius:999px;background:#00aeff;color:yellow;font-weight:700;padding:10px 20px;min-height:44px;cursor:pointer}
 #finalizar-pedido{display:block;width:100%;border:0;border-radius:999px;background:#00aeff;color:yellow;font-weight:700;font-size:16px;padding:12px 20px;min-height:48px;margin-top:16px;cursor:pointer}
-#finalizar-pedido:hover,#salvar-documento:hover{background:#45a049;color:#fff}
+#finalizar-pedido:hover,#salvar-documento:hover{background:yellow;color:#04344d}
 .continuar-comprando{display:block;text-align:center;background:#e6f7ff;color:#0077b6;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 20px;margin-top:8px}
 .carrinho-vazio .continuar-comprando{display:inline-block;background:#00aeff;color:yellow;padding:10px 20px;margin-top:16px}
 #esvaziar-carrinho{display:block;width:100%;background:none;border:0;color:#b3261e;font-size:14px;font-weight:500;margin-top:12px;min-height:36px;cursor:pointer}
@@ -325,3 +325,8 @@ body{background:whitesmoke}
 #manter-carrinho{background:none;border:0;color:#555;font-weight:500;min-height:36px;cursor:pointer}
 #pedido-confirmado{background:#e6f7ff;border-radius:16px;padding:16px;margin-top:16px;text-align:left}
 .qr-container{background:#fff;border-radius:24px;padding:20px;margin-top:24px;text-align:center}
+body .carrinho .cart-item{display:flex;flex-wrap:nowrap;justify-content:flex-start;text-align:left;width:auto}
+body .carrinho .quantity-controls button{width:32px;height:32px;border-radius:50%;background:#fff;color:#0077b6}
+body .carrinho .quantity-controls button:hover:not(:disabled){background:yellow;color:#04344d}
+body .carrinho .remover-item{background:none;color:#b3261e;width:auto}
+body .carrinho .remover-item:hover{background:none;color:#b3261e;text-decoration:underline}

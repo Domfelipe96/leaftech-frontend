@@ -74,6 +74,13 @@ function controleProdutoHtml(produto) {
         <button type="button" class="quantidade-mais" data-id="${produto._id}" aria-label="Aumentar quantidade de ${escaparHtml(produto.nome)}" ${quantidade >= estoque ? 'disabled' : ''}>+</button>
     </div>`;
 }
+function atualizarRotuloCarrinho() {
+    const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+    const unidades = carrinho.reduce((soma, item) => soma + (item.quantidade || 1), 0);
+    document.querySelectorAll('header a').forEach(a => {
+        if (a.href.includes('carrinho.html')) a.textContent = unidades > 0 ? `Carrinho (${unidades})` : 'Carrinho';
+    });
+}
 function alterarQuantidadeCarrinho(produto, delta) {
     let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
     const existente = carrinho.find(item => item.id === produto._id);
@@ -86,6 +93,7 @@ function alterarQuantidadeCarrinho(produto, delta) {
         if (existente.quantidade <= 0) carrinho = carrinho.filter(item => item.id !== produto._id);
     }
     localStorage.setItem('carrinho', JSON.stringify(carrinho));
+    atualizarRotuloCarrinho();
     aplicarFiltros();
 }
 function configurarControlesProduto() {
@@ -244,6 +252,7 @@ function configurarModalProduto() {
             estoque: produtoModal.estoque
         });
         fecharModalProduto();
+        atualizarRotuloCarrinho();
         aplicarFiltros();
     });
 }
