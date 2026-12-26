@@ -1,10 +1,13 @@
 async function createSale(clienteId, produtosComQuantidade, endereco, formaPagamento) {
     try {
         console.log(produtosComQuantidade);
+        // Conta única: o pedido é criado com o token da sessão (o servidor
+        // identifica o cliente pelo token, igual no espaço Leaf Tech).
         const response = await fetch(`${API_BASE_URL}/vendas`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + localStorage.getItem('tokenSessao'),
             },
             body: JSON.stringify({
                 cliente: clienteId,
@@ -18,6 +21,7 @@ async function createSale(clienteId, produtosComQuantidade, endereco, formaPagam
         if (!response.ok) {
             const erro = new Error(resultado.message || `Erro: ${response.status}`);
             erro.documentoPendente = Boolean(resultado.documento_pendente);
+            erro.sessaoExpirada = response.status === 401;
             throw erro;
         }
         return resultado;
@@ -282,6 +286,8 @@ async function finalizeOrder() {
         if (error.documentoPendente) {
             document.getElementById('completar-documento').hidden = false;
             alert(error.message);
+        } else if (error.sessaoExpirada) {
+            alert('Sua sessão expirou. Faça login de novo para finalizar a compra — o carrinho continua salvo.');
         } else {
             alert('Não foi possível registrar o pedido. Tente novamente.');
         }

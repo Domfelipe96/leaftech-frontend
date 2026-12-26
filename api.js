@@ -104,6 +104,7 @@ async function obterMensagem() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + localStorage.getItem('tokenSessao'),
         },
         body: JSON.stringify(dadosVenda),
       });
