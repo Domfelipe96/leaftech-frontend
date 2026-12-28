@@ -56,6 +56,10 @@ document
 // mostra o formulário de nova senha.
 const parametros = new URLSearchParams(window.location.search);
 const tokenRecuperacao = parametros.get('token');
+// Limpa token/e-mail da URL (histórico, prints, compartilhamento).
+if (window.location.search) {
+    history.replaceState(null, '', window.location.pathname);
+}
 const emailRecuperacao = parametros.get('email');
 if (tokenRecuperacao && emailRecuperacao) {
     document.getElementById('recuperarSenhaForm').style.display = 'none';
