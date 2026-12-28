@@ -85,7 +85,7 @@ async function cadastrarCliente(event) {
             alert(result.message || 'Cadastro realizado com sucesso!');
 
             // Redirecionar para a página inicial (index)
-            window.location.href = '../index.html'; // Substitua o caminho se necessário
+            window.location.href = '../index.html?cadastro=ok'; // Substitua o caminho se necessário
         } else {
             throw new Error(result.message || 'Erro ao cadastrar cliente');
         }

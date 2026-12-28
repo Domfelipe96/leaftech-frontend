@@ -33,7 +33,7 @@ document.getElementById('loginForm').addEventListener('submit', async function (
             if (clienteEncontrado.token) localStorage.setItem('tokenSessao', clienteEncontrado.token);
             window.location.href = './Perfil/perfil.html';
         } else {
-            mostrarMensagem('Usuário ou senha incorretos!', 'red');
+            mostrarMensagem('E-mail ou senha incorretos!', 'red');
         }
     } catch (error) {
         mostrarMensagem('Erro ao verificar login. Tente novamente mais tarde.', 'red');
@@ -66,3 +66,7 @@ document.addEventListener('DOMContentLoaded', function () {
         window.location.href = './Perfil/perfil.html';
     }
 });
+
+if (new URLSearchParams(location.search).get('cadastro') === 'ok') {
+    mostrarMensagem('Cadastro realizado com sucesso! ✅ Agora entre com seu e-mail e senha.', '#0a7d2c');
+}

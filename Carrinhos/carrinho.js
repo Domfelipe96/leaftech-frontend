@@ -295,6 +295,10 @@ async function finalizeOrder() {
 
     localStorage.removeItem('carrinho');
     showCartItems();
+    document.getElementById('qr-pix').hidden = true;
+    const btnFinalizar = document.getElementById('finalizar-pedido');
+    btnFinalizar.disabled = true;
+    btnFinalizar.textContent = 'Pedido finalizado ✅';
     ultimaDanfe = resultado.danfe || null;
     const secao = document.getElementById('pedido-confirmado');
     secao.hidden = false;
@@ -318,6 +322,12 @@ document.addEventListener('DOMContentLoaded', () => {
         carregarResumoCadastro();
         document.getElementById('salvar-documento').addEventListener('click', salvarDocumento);
         document.getElementById('finalizar-pedido').addEventListener('click', finalizeOrder);
+        const alternarQrPix = () => {
+            document.getElementById('qr-pix').hidden =
+                document.getElementById('payment-method').value !== 'pix';
+        };
+        document.getElementById('payment-method').addEventListener('change', alternarQrPix);
+        alternarQrPix();
         document.getElementById('esvaziar-carrinho').addEventListener('click', () => {
             document.getElementById('confirmar-esvaziar').hidden = false;
             document.getElementById('esvaziar-carrinho').hidden = true;
