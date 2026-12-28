@@ -23,7 +23,7 @@
         <section class="delivery-status">
             <h2>Acompanhe o status de entrega do seu pedido:</h2>
             <div id="status-display">Aguarde a confirmação do pedido</div> <!-- Mensagem inicial -->
-            <p><strong>Tempo restante:</strong> <span id="time-remaining">04:00</span></p>
+            <p id="entrega-info"><strong>Status atualizado automaticamente.</strong> Você será avisado quando a entrega for concluída.</p>
             <!-- Tempo inicial para 4 minutos -->
 
             <!-- Mapa interativo animado (com imagem de reserva) -->
@@ -40,7 +40,8 @@
 
     <!-- Script que controla o status e o tempo da entrega -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="scriptdelivey.js?v=3"></script>
+    <script src="../config.js?v=2"></script>
+    <script src="scriptdelivey.js?v=4"></script>
     <script src="../sessao.js?v=5"></script>
 </body>
 

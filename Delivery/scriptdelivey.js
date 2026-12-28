@@ -11,7 +11,6 @@ const totalTime = 60;
 
 // Inicializa os elementos
 const statusDisplay = document.getElementById("status-display");
-const timeRemainingDisplay = document.getElementById("time-remaining");
 const confirmButton = document.getElementById("confirm-delivery");
 const logoutButton = document.getElementById("logout-btn"); // Captura o botão de logout
 
@@ -54,49 +53,75 @@ function moverEntregador(progresso) {
     marcadorEntregador.setLatLng([lat1 + (lat2 - lat1) * fracao, lng1 + (lng2 - lng1) * fracao]);
 }
 
-// Atualiza o status e o tempo restante
-function startDeliveryTracking() {
-    let timeRemaining = totalTime;
+// Acompanhamento real: consulta o status do pedido na API a cada 10s.
+// Sem entrega em andamento, volta ao início. Quando o status virar
+// "entregue", notifica (notificação do navegador + aviso na tela) e
+// direciona para a tela de início (Meu Perfil).
+const ROTULOS_ENTREGA = {
+    recebido: 'Pedido recebido — aguardando preparo',
+    preparando: 'Preparando seu pedido',
+    saiu_para_entrega: 'Pedido saiu para entrega 🛵',
+    entregue: 'Entrega realizada com sucesso ✅',
+    cancelado: 'Pedido cancelado',
+};
+const PROGRESSO_ENTREGA = { recebido: 0.15, preparando: 0.45, saiu_para_entrega: 0.8, entregue: 1 };
+let entregaNotificada = false;
 
-    // Configura o botão "Confirmar Entrega" desde o início
-    confirmButton.textContent = "Aguarde..."; // Mensagem inicial do botão
-    confirmButton.disabled = true; // Desativa o botão
-    confirmButton.style.display = "block"; // Garante que o botão esteja visível
-
-    const timer = setInterval(() => {
-        // Atualiza o tempo restante
-        timeRemaining--;
-        moverEntregador(1 - timeRemaining / totalTime);
-        const minutes = Math.floor(timeRemaining / 60);
-        const seconds = timeRemaining % 60;
-        timeRemainingDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, "0")}`;
-
-        // Atualiza o status nos intervalos corretos
-        if (timeRemaining === 40) {
-            statusDisplay.textContent = statuses[0]; // "Aguarde a confirmação do pedido"
-        } else if (timeRemaining === 20) {
-            statusDisplay.textContent = statuses[1]; // "Pedido confirmado"
-        } else if (timeRemaining === 10) {
-            statusDisplay.textContent = statuses[2]; // "Pedido saiu para Entrega"
-        }
-
-        // Exibe a mensagem final e habilita o botão após o tempo
-        if (timeRemaining <= 0) {
-            clearInterval(timer); // Para o temporizador
-            statusDisplay.textContent = statuses[3]; // "Entrega Realizada com sucesso"
-            confirmButton.textContent = "Confirmar Entrega"; // Atualiza a mensagem do botão
-            confirmButton.disabled = false; // Habilita o botão
-        }
-    }, 1000); // A cada segundo
+function notificarEntregaFeita() {
+    if (entregaNotificada) return;
+    entregaNotificada = true;
+    const titulo = 'Leaf Tech: entrega concluída ✅';
+    const corpo = 'Seu pedido foi entregue. Obrigado e volte sempre!';
+    if ('Notification' in window && Notification.permission === 'granted') {
+        try { new Notification(titulo, { body: corpo }); } catch (e) {}
+    }
+    statusDisplay.textContent = ROTULOS_ENTREGA.entregue;
+    confirmButton.textContent = 'Entrega concluída — voltando ao início…';
+    confirmButton.disabled = true;
+    confirmButton.style.display = 'block';
+    alert(titulo + '\n' + corpo);
+    setTimeout(() => { window.location.href = '../Perfil/perfil.html'; }, 1500);
 }
 
-// Ação para o botão "Confirmar Entrega"
-function confirmDelivery() {
-    if (!confirmButton.disabled) { // Apenas executa se o botão estiver habilitado
-        statusDisplay.textContent = "Entrega Confirmada! Obrigado e volte sempre!"; // Mensagem de confirmação
-        confirmButton.style.display = "none"; // Esconde o botão após a confirmação
-        alert("Entrega Confirmada! Obrigado e volte sempre!"); // Exibe o alert com a mensagem de agradecimento
+async function consultarEntrega() {
+    const token = localStorage.getItem('tokenSessao');
+    if (!token) { window.location.href = '../index.html'; return; }
+    try {
+        const response = await fetch(API_BASE_URL + '/meu-perfil', {
+            headers: { Authorization: 'Bearer ' + token },
+        });
+        if (!response.ok) throw new Error('perfil');
+        const dados = await response.json();
+        const pedidos = dados.pedidos || [];
+        const pedidoId = new URLSearchParams(window.location.search).get('pedido');
+        const pedido = pedidos.find((p) => String(p._id) === pedidoId)
+            || pedidos.find((p) => ['recebido', 'preparando', 'saiu_para_entrega'].includes(p.status || 'recebido'));
+        if (!pedido) {
+            statusDisplay.textContent = 'Nenhuma entrega em andamento. Voltando ao início…';
+            setTimeout(() => { window.location.href = '../Perfil/perfil.html'; }, 1500);
+            return;
+        }
+        const status = pedido.status || 'recebido';
+        statusDisplay.textContent = ROTULOS_ENTREGA[status] || status;
+        moverEntregador(PROGRESSO_ENTREGA[status] || 0.1);
+        if (status === 'entregue') { notificarEntregaFeita(); return; }
+        if (status === 'cancelado') {
+            setTimeout(() => { window.location.href = '../Perfil/perfil.html'; }, 2500);
+            return;
+        }
+        setTimeout(consultarEntrega, 10000);
+    } catch (e) {
+        statusDisplay.textContent = 'Não foi possível atualizar o status agora. Tentando de novo…';
+        setTimeout(consultarEntrega, 10000);
     }
+}
+
+function startDeliveryTracking() {
+    confirmButton.style.display = 'none';
+    if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(() => {});
+    }
+    consultarEntrega();
 }
 
 // Lógica para o botão de logout
@@ -108,6 +133,5 @@ function handleLogout() {
 document.addEventListener("DOMContentLoaded", () => {
     iniciarMapaEntrega();
     startDeliveryTracking();
-    confirmButton.addEventListener("click", confirmDelivery);
     logoutButton.addEventListener("click", handleLogout); // Adiciona o evento de clique para logout
 });

@@ -95,6 +95,7 @@ function dadosCompletarLeaf(tipo) {
             const aviso = document.getElementById('avisoPedidos');
             const lista = document.getElementById('listaPedidos');
             const pedidos = dados.pedidos || [];
+            window.__leafPedidos = pedidos;
             if (!pedidos.length) {
                 aviso.textContent = 'Você ainda não fez nenhum pedido. Que tal conhecer a loja?';
                 return;
@@ -222,6 +223,21 @@ function dadosCompletarLeaf(tipo) {
         document.getElementById('tipoDocumento').addEventListener('change', alternarIeRgLeaf);
         alternarIeRgLeaf();
         document.getElementById('salvar-documento').addEventListener('click', salvarDocumento);
+        // Acompanhar entrega só abre a tela de entrega se houver pedido
+        // em andamento (recebido/preparando/saiu para entrega).
+        document.getElementById('acompanharEntrega').addEventListener('click', function (event) {
+            const emAndamento = (window.__leafPedidos || []).find(function (pedido) {
+                return ['recebido', 'preparando', 'saiu_para_entrega'].includes(pedido.status || 'recebido');
+            });
+            if (!emAndamento) {
+                event.preventDefault();
+                document.getElementById('avisoEntrega').textContent =
+                    'Nenhuma entrega em andamento no momento. Quando um pedido estiver a caminho, o acompanhamento abre aqui.';
+                return;
+            }
+            event.preventDefault();
+            window.location.href = '../Delivery/delivery.html?pedido=' + encodeURIComponent(emAndamento._id);
+        });
         carregarPerfil();
     });
 })();
