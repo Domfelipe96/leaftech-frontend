@@ -110,7 +110,7 @@ function dadosCompletarLeaf(tipo) {
             lista.innerHTML = pedidos.map(function (pedido) {
                 const status = pedido.status || 'recebido';
                 const indice = etapas.indexOf(status);
-                const seloStatus = '<span class="pedido-selo' + (status === 'cancelado' ? ' cancelado' : '') + '">' + (rotulosStatus[status] || status) + '</span>';
+                const seloStatus = '<span class="pedido-selo' + (status === 'cancelado' ? ' cancelado' : '') + '">' + (rotulosStatus[status] || 'Status do pedido') + '</span>';
                 const progresso = status === 'cancelado' ? ''
                     : '<ol class="pedido-etapas">' + etapas.map(function (etapa, i) {
                           return '<li class="' + (i <= indice ? 'feita' : '') + '">' + rotulosStatus[etapa] + '</li>';

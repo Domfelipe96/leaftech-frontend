@@ -1,3 +1,7 @@
+function escaparHtml(texto) {
+    return String(texto == null ? '' : texto).replace(/[&<>"']/g, (c) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 // Função para obter produtos e exibi-los na página
 async function obterProdutos() {
   try {
@@ -19,8 +23,8 @@ async function obterProdutos() {
       produtoItem.classList.add('product-item');
       
       produtoItem.innerHTML = `
-        <h2>${produto.nome}</h2>
-        <p>${produto.descricao}</p>
+        <h2>${escaparHtml(produto.nome)}</h2>
+        <p>${escaparHtml(produto.descricao)}</p>
         <p>R$ ${produto.preco.toFixed(2)}</p>
         <a href="../Detalhes/detalhes-produtos.html" class="btn">Ver detalhes</a>
       `;

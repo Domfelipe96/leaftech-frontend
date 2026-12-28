@@ -1,3 +1,7 @@
+function escaparHtml(texto) {
+    return String(texto == null ? '' : texto).replace(/[&<>"']/g, (c) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 async function createSale(clienteId, produtosComQuantidade, endereco, formaPagamento) {
     try {
         console.log(produtosComQuantidade);
@@ -127,15 +131,15 @@ function showCartItems() {
         itemDiv.innerHTML = `
             <img class="cart-item-foto" src="${imagemProduto}" alt="" />
             <div class="cart-item-info">
-                <h3>${item.nome}</h3>
+                <h3>${escaparHtml(item.nome)}</h3>
                 <p>R$ ${preco.toFixed(2).replace('.', ',')} × ${quantidade} = <strong>R$ ${(preco * quantidade).toFixed(2).replace('.', ',')}</strong></p>
                 ${item.estoque && quantidade >= item.estoque ? `<p class="cart-estoque-aviso">Só restam ${item.estoque} em estoque.</p>` : ''}
                 <button class="remover-item" onclick="removeItem(${index})">Remover</button>
             </div>
             <div class="quantity-controls">
-                <button onclick="updateItemQuantity(${index}, -1)" aria-label="Diminuir quantidade de ${item.nome}">−</button>
+                <button onclick="updateItemQuantity(${index}, -1)" aria-label="Diminuir quantidade de ${escaparHtml(item.nome)}">−</button>
                 <span class="quantidade-atual">${quantidade}</span>
-                <button onclick="updateItemQuantity(${index}, 1)" aria-label="Aumentar quantidade de ${item.nome}" ${item.estoque && quantidade >= item.estoque ? 'disabled' : ''}>+</button>
+                <button onclick="updateItemQuantity(${index}, 1)" aria-label="Aumentar quantidade de ${escaparHtml(item.nome)}" ${item.estoque && quantidade >= item.estoque ? 'disabled' : ''}>+</button>
             </div>
         `;
         cartItemsDiv.appendChild(itemDiv);

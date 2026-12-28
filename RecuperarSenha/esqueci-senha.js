@@ -41,14 +41,7 @@ async function verificarEmail(event) {
 
     try {
         const resultado = await pedirRecuperacao(email);
-        if (resultado.cadastrado === false) {
-            const el = document.getElementById('recuperarMessage');
-            el.style.color = 'red';
-            el.innerHTML = 'Não encontramos cadastro com esse e-mail. ' +
-                '<a href="../Cadastrar/cadastrar.html">Criar conta</a>';
-        } else {
-            exibirMensagem(resultado.message, 'green');
-        }
+        exibirMensagem(resultado.message, 'green');
     } catch (error) {
         exibirMensagem('Erro ao verificar e-mail. Tente novamente mais tarde.', 'red');
     }
