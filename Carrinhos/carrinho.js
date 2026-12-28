@@ -217,7 +217,7 @@ async function carregarResumoCadastro() {
         const documento = dados.documento;
         resumo.textContent =
             (cliente.nome || pessoais.nome || 'Cliente') +
-            ' · ' + (documento ? documento.tipo + ' ' + documento.numero : 'Documento não informado') +
+            ' · ' + (documento ? documento.tipo + ' ' + documento.numero : 'Documento não informado (opcional)') +
             ' · ' + (pessoais.email || '-') +
             ' · ' + (pessoais.telefone || 'Telefone não informado') +
             ' · ' + textoEnderecoCarrinho(cliente.endereco);
@@ -267,12 +267,7 @@ async function finalizeOrder() {
         return;
     }
     if (!dadosCadastro) await carregarResumoCadastro();
-    if (dadosCadastro && !dadosCadastro.documento) {
-        alert('Complete seu CPF ou CNPJ nos dados do cadastro para finalizar a compra e emitir a DANFE.');
-        document.getElementById('completar-documento').hidden = false;
-        document.getElementById('numeroDocumento').focus();
-        return;
-    }
+    // Demonstração: documento opcional, finalizar sem ele é permitido.
 
     const produtosComQuantidade = carrinho.map(item => ({
         id: item.id,

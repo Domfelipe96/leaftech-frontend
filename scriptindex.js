@@ -19,6 +19,7 @@ document.getElementById('loginForm').addEventListener('submit', async function (
     const inputEmail = document.getElementById('username').value.trim();
     const inputPassword = document.getElementById('password').value.trim();
 
+    mostrarMensagem('Entrando… o servidor pode levar alguns segundos para acordar.', '#0077b6');
     try {
         const clienteEncontrado = await fazerLogin(inputEmail, inputPassword);
 

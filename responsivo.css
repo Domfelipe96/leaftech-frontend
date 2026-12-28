@@ -442,3 +442,8 @@ body>header .header-buttons{display:flex;gap:4px;background:#fff;border-radius:2
 body>header .header-buttons a,body>header .header-buttons button{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:#0077b6;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer}
 body>footer{background:#00aeff;color:yellow;max-width:1120px;width:calc(100% - 32px);margin:auto auto 16px;border-radius:24px;padding:20px;box-sizing:border-box;text-align:center}
 body>footer p{margin:0}
+
+/* Faixa de demonstração (divulgação pública) */
+.faixa-demo{background:yellow;color:#04344d;font-weight:700;text-align:center;padding:10px 16px;border-radius:16px;margin:12px auto;max-width:1120px;width:calc(100% - 32px);box-sizing:border-box;font-size:15px;line-height:1.4}
+.aviso-privacidade{font-size:13px;color:#555;line-height:1.5;text-align:left;background:#e6f7ff;border-radius:12px;padding:12px 14px;margin:12px 0}
+.aviso-simulado{background:#fff3d6;color:#8a5a00;font-weight:700;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.45;text-align:left}

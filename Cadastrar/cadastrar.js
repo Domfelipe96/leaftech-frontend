@@ -24,20 +24,20 @@ async function cadastrarCliente(event) {
     const numeroDocumento = document.getElementById('numeroDocumento').value;
 
     // Validações das máscaras antes de enviar
-    if (telefone.replace(/\D/g, '').length < 10) {
-        alert('Informe um telefone válido com DDD, ex.: (11) 99999-9999.');
+    if (telefone && telefone.replace(/\D/g, '').length < 10) {
+        alert('Informe um telefone válido com DDD ou deixe em branco.');
         return;
     }
     if (senha.length < 6) {
         alert('A senha precisa ter pelo menos 6 caracteres.');
         return;
     }
-    if (!LeafDocumento.documentoValido(tipoDocumento, numeroDocumento)) {
-        alert('Informe um ' + tipoDocumento + ' válido.');
+    if (numeroDocumento && !LeafDocumento.documentoValido(tipoDocumento, numeroDocumento)) {
+        alert('Informe um ' + tipoDocumento + ' válido (pode ser fictício) ou deixe o documento em branco.');
         return;
     }
-    if (cep.replace(/\D/g, '').length !== 8) {
-        alert('Informe um CEP válido, ex.: 01310-100.');
+    if (cep && cep.replace(/\D/g, '').length !== 8) {
+        alert('Informe um CEP válido ou deixe o endereço em branco.');
         return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim().toLowerCase())) {
@@ -62,6 +62,8 @@ async function cadastrarCliente(event) {
         complemento, estado, cep: LeafDocumento.digitos(cep)
     };
 
+    const avisoEspera = document.getElementById('successMessage');
+    avisoEspera.textContent = 'Criando sua conta… o servidor pode levar alguns segundos para acordar.';
     try {
         // Enviando os dados para o backend via API
         const response = await fetch(`${API_BASE_URL}/clientes`, {
@@ -89,7 +91,7 @@ async function cadastrarCliente(event) {
         }
 
     } catch (error) {
-        // Exibindo mensagem de erro com pop-up
+        avisoEspera.textContent = '';
         alert(error.message);
     }
 }

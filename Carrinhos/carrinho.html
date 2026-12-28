@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leaf Tech - Carrinho</title>
     <link rel="stylesheet" href="carrinho.css?v=7">
-    <link rel="stylesheet" href="../responsivo.css?v=11">
+    <link rel="stylesheet" href="../responsivo.css?v=12">
     <script src="../analytics.js?v=2" defer></script>
 </head>
 <body>
@@ -19,6 +19,7 @@
         </ul>
     </header>
 
+    <p class="faixa-demo">Projeto demonstrativo — nenhuma venda real, nenhum pagamento cobrado.</p>
     <section class="carrinho">
         <h1>Carrinho</h1>
         <div class="carrinho-grade">
@@ -39,7 +40,7 @@
             <h2>Dados do cadastro</h2>
             <p id="resumo-dados">Carregando seus dados...</p>
             <div id="completar-documento" hidden>
-                <p>Para emitir a nota do pedido, complete seu documento (somente CPF ou CNPJ):</p>
+                <p>Documento opcional: se quiser, informe um CPF/CNPJ fictício para a DANFE demonstrativa — ou finalize sem documento.</p>
                 <select id="tipoDocumento" aria-label="Tipo de documento">
                     <option value="CPF" selected>CPF</option>
                     <option value="CNPJ">CNPJ</option>
@@ -59,7 +60,8 @@
             </div>
         </section>
 
-        <button id="finalizar-pedido">Finalizar Pedido</button>
+        <p class="aviso-simulado">Pagamento simulado: ao finalizar, nenhum valor é cobrado — não pague o Pix nem informe dados reais. O pedido e a DANFE são fictícios, só para demonstração.</p>
+        <button id="finalizar-pedido">Finalizar Pedido (simulado)</button>
         <a class="continuar-comprando" href="../Produtos/produtos.html">Continuar comprando</a>
         <button type="button" id="esvaziar-carrinho">Esvaziar carrinho</button>
         <div id="confirmar-esvaziar" hidden>
@@ -91,7 +93,7 @@
     <script src="../config.js?v=2"></script>
     <script src="../documento.js?v=1"></script>
     <script src="../danfe.js?v=1"></script>
-    <script src="carrinho.js?v=9"></script>
+    <script src="carrinho.js?v=10"></script>
     <script src="../sessao.js?v=5"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro</title>
     <link rel="stylesheet" href="../Cadastrar/cadastrar.css?v=3">
-    <link rel="stylesheet" href="../responsivo.css?v=11">
+    <link rel="stylesheet" href="../responsivo.css?v=12">
     <script src="../analytics.js?v=2" defer></script>
 </head>
 <body>
@@ -22,20 +22,21 @@
     </header>
 
     <!-- Formulário de Cadastro -->
+    <p class="faixa-demo">Projeto demonstrativo — nenhuma venda real, nenhum pagamento cobrado.</p>
     <div class="container">
         <h1>Cadastre-se</h1>
-        <p>Preencha os campos para criar sua conta.</p>
+        <p>Para testar, bastam nome, e-mail e senha. Telefone, documento (CPF/CNPJ) e endereço são <strong>opcionais</strong> — se preencher, pode usar dados fictícios; não informe dados reais sensíveis.</p>
         <form id="cadastroForm">
             <div class="form-row">
                 <input type="text" id="nome" placeholder="Nome completo ou razão social:" autocomplete="name" required>
-                <input type="tel" id="telefone" placeholder="Telefone: (11) 99999-9999" inputmode="numeric" autocomplete="tel" maxlength="15" required>
+                <input type="tel" id="telefone" placeholder="Telefone (opcional): (11) 99999-9999" inputmode="numeric" autocomplete="tel" maxlength="15">
             </div>
             <div class="form-row">
-                <select id="tipoDocumento" aria-label="Tipo de documento" required>
+                <select id="tipoDocumento" aria-label="Tipo de documento (opcional)">
                     <option value="CPF" selected>CPF</option>
                     <option value="CNPJ">CNPJ</option>
                 </select>
-                <input type="text" id="numeroDocumento" placeholder="CPF: 000.000.000-00" inputmode="numeric" maxlength="14" required>
+                <input type="text" id="numeroDocumento" placeholder="Documento opcional — pode deixar em branco ou usar fictício" inputmode="numeric" maxlength="14">
             </div>
             <div class="form-row">
                 <input type="text" id="inscricaoEstadual" placeholder="Inscrição Estadual (ou ISENTO):" hidden>
@@ -46,18 +47,19 @@
                 <input type="password" id="senha" placeholder="Senha (mínimo 6 caracteres):" minlength="6" autocomplete="new-password" required>
             </div>
             <div class="form-row">
-                <input type="text" id="rua" placeholder="Logradouro (rua/avenida):" required>
-                <input type="text" id="number" placeholder="Número:" inputmode="numeric" maxlength="10" required>
+                <input type="text" id="rua" placeholder="Logradouro (opcional):">
+                <input type="text" id="number" placeholder="Número (opcional):" inputmode="numeric" maxlength="10">
             </div>
             <div class="form-row">
                 <input type="text" id="complemento" placeholder="Complemento (opcional):">
-                <input type="text" id="bairro" placeholder="Bairro:" required>
+                <input type="text" id="bairro" placeholder="Bairro (opcional):">
             </div>
             <div class="form-row">
-                <input type="text" id="cidade" placeholder="Cidade:" required>
-                <select id="estado" aria-label="UF" required><option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option><option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option><option value="SP" selected>SP</option><option value="SE">SE</option><option value="TO">TO</option></select>
-                <input type="text" id="cep" placeholder="CEP: 00000-000" inputmode="numeric" maxlength="9" required>
+                <input type="text" id="cidade" placeholder="Cidade (opcional):">
+                <select id="estado" aria-label="UF (opcional)"><option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option><option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option><option value="SP" selected>SP</option><option value="SE">SE</option><option value="TO">TO</option></select>
+                <input type="text" id="cep" placeholder="CEP (opcional): 00000-000" inputmode="numeric" maxlength="9">
             </div>
+            <p class="aviso-privacidade"><strong>Privacidade (LGPD):</strong> projeto pessoal e demonstrativo. Coletamos só os dados que você preencher (nome, e-mail e, se quiser, telefone/documento/endereço) para criar sua conta de teste e simular pedidos/DANFE fictícia. Não vendemos nem compartilhamos seus dados, nenhum pagamento é cobrado e você pode pedir a exclusão da conta a qualquer momento. Prefira dados fictícios.</p>
             <button type="submit">Cadastrar</button>
             <div class="message error" id="errorMessage"></div>
             <div class="message success" id="successMessage"></div>
@@ -67,7 +69,7 @@
     <!-- Script para processar o cadastro -->
     <script src="../config.js?v=2"></script>
     <script src="../documento.js?v=1"></script>
-    <script src="cadastrar.js?v=5"></script>
+    <script src="cadastrar.js?v=6"></script>
     <script src="../senha-visivel.js?v=1"></script>
 </body>
 </html>
