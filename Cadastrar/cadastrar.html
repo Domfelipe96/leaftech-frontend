@@ -29,7 +29,7 @@
         <form id="cadastroForm">
             <div class="form-row">
                 <input type="text" id="nome" placeholder="Nome completo ou razão social:" autocomplete="name" required>
-                <input type="tel" id="telefone" placeholder="Telefone (opcional): (11) 99999-9999" inputmode="numeric" autocomplete="tel" maxlength="15">
+                <input type="tel" id="telefone" placeholder="Telefone fictício (opcional): (11) 99999-9999" inputmode="numeric" autocomplete="tel" maxlength="15">
             </div>
             <div class="form-row">
                 <select id="tipoDocumento" aria-label="Tipo de documento (opcional)">
@@ -57,7 +57,7 @@
             <div class="form-row">
                 <input type="text" id="cidade" placeholder="Cidade (opcional):">
                 <select id="estado" aria-label="UF (opcional)"><option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option><option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option><option value="SP" selected>SP</option><option value="SE">SE</option><option value="TO">TO</option></select>
-                <input type="text" id="cep" placeholder="CEP (opcional): 00000-000" inputmode="numeric" maxlength="9">
+                <input type="text" id="cep" placeholder="CEP fictício (opcional): 00000-000" inputmode="numeric" maxlength="9">
             </div>
             <p class="aviso-privacidade"><strong>Privacidade (LGPD):</strong> projeto pessoal e demonstrativo. Coletamos só os dados que você preencher (nome, e-mail e, se quiser, telefone/documento/endereço) para criar sua conta de teste e simular pedidos/DANFE fictícia. Não vendemos nem compartilhamos seus dados, nenhum pagamento é cobrado e você pode pedir a exclusão da conta a qualquer momento. Prefira dados fictícios.</p>
             <button type="submit">Cadastrar</button>
@@ -68,7 +68,7 @@
 
     <!-- Script para processar o cadastro -->
     <script src="../config.js?v=2"></script>
-    <script src="../documento.js?v=1"></script>
+    <script src="../documento.js?v=2"></script>
     <script src="cadastrar.js?v=6"></script>
     <script src="../senha-visivel.js?v=1"></script>
 </body>

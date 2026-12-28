@@ -28,9 +28,19 @@
         return true;
     }
 
+    // Demonstração: aceita numeração claramente fictícia para teste
+    // (repetidos/sequências), igual ao servidor. Não use documento real.
+    function documentoFicticio(d) {
+        if (/^(\d)\1+$/.test(d)) return true;
+        return ['01234567890', '12345678901', '12345678909', '98765432100',
+            '01234567890123', '12345678000195', '00000000000191', '11222333000181'].includes(d);
+    }
+
     function documentoValido(tipo, numero) {
         const d = digitos(numero);
-        return tipo === 'CPF' ? cpfValido(d) : tipo === 'CNPJ' ? cnpjValido(d) : false;
+        if (tipo === 'CPF') return d.length === 11 && (cpfValido(d) || documentoFicticio(d));
+        if (tipo === 'CNPJ') return d.length === 14 && (cnpjValido(d) || documentoFicticio(d));
+        return false;
     }
 
     function mascarar(tipo, valor) {
@@ -49,7 +59,7 @@
     // Liga um <select> CPF/CNPJ a um <input> com máscara dinâmica.
     function ligarCampos(select, input) {
         function aplicar() {
-            input.placeholder = select.value === 'CNPJ' ? 'CNPJ: 00.000.000/0000-00' : 'CPF: 000.000.000-00';
+            input.placeholder = select.value === 'CNPJ' ? 'CNPJ fictício p/ teste: 00.000.000/0001-91' : 'CPF fictício p/ teste: 111.111.111-11';
             input.maxLength = select.value === 'CNPJ' ? 18 : 14;
             input.value = mascarar(select.value, input.value);
         }
